@@ -1,0 +1,47 @@
+# Festival windows for the simulated period (2024-07-01 to 2026-06-28).
+# Every date was looked up, not recalled. Sources are listed per entry.
+# Movable festivals can differ by a day between cities and almanacs; the
+# pipeline works in weeks, so a one-day difference rarely matters.
+#
+# lead_weeks: shopping starts before the festival itself.
+festivals:
+  raksha_bandhan:
+    lead_weeks: 1
+    occurrences:
+      - {start: 2024-08-19, end: 2024-08-19}
+      - {start: 2025-08-09, end: 2025-08-09}
+    source: https://www.drikpanchang.com/calendars/indian/indiancalendar.html
+  navratri_dussehra:
+    lead_weeks: 1
+    occurrences:
+      - {start: 2024-10-03, end: 2024-10-12}
+      - {start: 2025-09-22, end: 2025-10-02}
+    source: https://business-standard.com/lifestyle/festivals-in-october-2024-check-out-complete-list-of-festivals-this-month-124100100756_1.html ; https://www.goodreturns.in/news/navratri-2025-calendar-check-important-dates-ghatsthapana-muhurat-puja-rituals-significance-1458175.html
+  diwali:
+    # Dhanteras to Bhai Dooj. Lakshmi Puja: 31 Oct 2024 (1 Nov in some almanacs), 20 Oct 2025.
+    lead_weeks: 2
+    occurrences:
+      - {start: 2024-10-29, end: 2024-11-03}
+      - {start: 2025-10-18, end: 2025-10-23}
+    source: https://www.freepressjournal.in/lifestyle/diwali-2024-calendar-know-when-is-deepavali-choti-diwali-dhanteras-lakshmi-puja-other-key-dates ; https://www.goodreturns.in/news/diwali-2025-calendar-full-5-day-dates-from-dhanteras-to-bhai-dooj-deepavali-date-lakshmi-puja-muh-1463129.html
+  wedding_season:
+    # Winter season only. The trade-body (CAIT) windows are used; almanacs that
+    # list individual auspicious days give narrower ranges, notably for 2025.
+    lead_weeks: 1
+    occurrences:
+      - {start: 2024-11-12, end: 2024-12-16}
+      - {start: 2025-11-01, end: 2025-12-14}
+    source: https://zeebiz.com/hindi/trending/dev-uthani-ekadashi-2024-wedding-season-starts-today-48-lakh-weddings-expected-from-november-12-to-december-16-191215 ; https://www.angelone.in/news/market-updates/indias-wedding-season-to-driveover-rs-6-lakh-crore-trade-says-cait
+  holi:
+    lead_weeks: 1
+    occurrences:
+      - {start: 2025-03-14, end: 2025-03-14}
+      - {start: 2026-03-04, end: 2026-03-04}
+    source: https://timeanddate.com/holidays/india/holi
+  ipl:
+    # The 2025 season paused from 9 to 16 May and resumed on 17 May.
+    lead_weeks: 0
+    occurrences:
+      - {start: 2025-03-22, end: 2025-06-03}
+      - {start: 2026-03-28, end: 2026-05-31}
+    source: https://www.exchange4media.com/ipl-news/ipl-2025-to-resume-on-may-17-final-on-june-3-143380.html ; https://en.wikipedia.org/wiki/2026_Indian_Premier_League

@@ -1,0 +1,51 @@
+# Planted shifts. Used by the simulator and by evaluation, never by the pipeline.
+
+# Seasonal effects. Every value is the effect at full intensity.
+#   rate: order-rate multiplier   amount: basket multiplier
+#   cod / discount: added to COD probability / discount percentage points
+# "default" applies to archetypes that are not listed.
+seasonal:
+  year_to_year_sd: 0.12      # each festival's strength varies between years
+  effects:
+    raksha_bandhan:
+      default: {rate: 1.15}
+      festive_only: {rate: 5.0}
+    navratri_dussehra:
+      default: {rate: 1.15, discount: 2}
+      festive_only: {rate: 10.0, amount: 1.1}
+    diwali:
+      default: {rate: 1.45, amount: 1.25, discount: 5}
+      festive_only: {rate: 30.0, amount: 1.4, discount: 5}
+    wedding_season:
+      default: {}
+      wedding_buyers: {rate: 5.0, amount: 1.7}
+      metro_loyalists: {amount: 1.1}
+    holi:
+      default: {rate: 1.12}
+      festive_only: {rate: 6.0}
+    ipl:
+      default: {rate: 1.05}
+      tier2_value_seekers: {rate: 1.1, cod: 0.13}
+      new_explorers: {rate: 1.1, cod: 0.07}
+
+# Fixed list for the demo dataset (weeks are 0-based; week 0 starts 2024-07-01).
+demo:
+  - {start_week: 31, end_week: 34, affected_group: metro_loyalists, change: orders_down, strength: 0.50}
+  - {start_week: 71, end_week: 75, affected_group: all, change: complaints_up, strength: 0.35}
+  - {start_week: 80, end_week: 84, affected_group: tier2_value_seekers, change: cod_share_up, strength: 0.28}
+  - {start_week: 88, end_week: 91, affected_group: metro_loyalists, change: orders_down, strength: 0.50}
+  - {start_week: 95, end_week: 99, affected_group: tier2_value_seekers, change: discount_up, strength: 14}
+
+# Templates for randomly planted events (one set per evaluation seed).
+random:
+  first_week: 18
+  events_year1: 2
+  events_year2: 5
+  min_gap_weeks: 3
+  duration: [4, 6]
+  templates:
+    - {change: cod_share_up, groups: [tier2_value_seekers, new_explorers, all], strength: [0.15, 0.35]}
+    - {change: complaints_up, groups: [all, tier2_value_seekers, metro_loyalists], strength: [0.20, 0.45]}
+    - {change: orders_down, groups: [metro_loyalists, tier2_value_seekers], strength: [0.30, 0.60]}
+    - {change: discount_up, groups: [tier2_value_seekers, metro_loyalists, all], strength: [8, 18]}
+    - {change: basket_down, groups: [metro_loyalists, all], strength: [0.20, 0.45]}

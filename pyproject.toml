@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "segmentpulse"
+version = "1.0.0"
+description = "Weekly customer segmentation with festival-aware drift detection (synthetic data)"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.1",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "plotly>=5.22",
+  "pyarrow>=16",
+  "pyyaml>=6",
+  "requests>=2.32",
+  "scikit-learn>=1.5",
+  "scipy>=1.13",
+  "streamlit>=1.50",
+]
+
+[project.optional-dependencies]
+text = ["sentence-transformers>=3"]
+llm = ["anthropic>=1.0", "pydantic>=2"]
+dev = ["pytest>=8", "ruff>=0.6", "matplotlib>=3.8", "openpyxl>=3.1", "nbformat", "nbclient", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # the formatter decides line length; long strings are allowed

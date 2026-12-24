@@ -1,0 +1,14 @@
+{
+  "orders": 36975,
+  "customers": 5942,
+  "first": "2009-12-01",
+  "last": "2011-12-09",
+  "weeks": 94,
+  "active_customers_mean": 2019.9574468085107,
+  "k": 5,
+  "silhouette": 0.2536978654695583,
+  "stability": 0.9105911115334431,
+  "keep_warm_matched": 0.8574205215295627,
+  "keep_cold_matched": 0.809493740322941,
+  "keep_cold_unmatched": 0.2220238681894489
+}

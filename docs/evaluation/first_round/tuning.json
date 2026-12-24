@@ -1,0 +1,25 @@
+{
+  "dev_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "ours": {
+    "drift.psi_alert": 0.08,
+    "drift.size_change_alert": 0.5,
+    "drift.noise_multiplier": 2.0,
+    "drift.seasonal_tolerance": 1.0,
+    "drift.confirm_weeks": 1,
+    "drift.festival_logic": true
+  },
+  "no_festival_logic": {
+    "drift.psi_alert": 0.1,
+    "drift.size_change_alert": 0.5,
+    "drift.noise_multiplier": 2.0,
+    "drift.confirm_weeks": 1,
+    "drift.festival_logic": false
+  }
+}

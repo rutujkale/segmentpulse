@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 101,
+    "method": "kmeans",
+    "clusters": 5,
+    "noise_share": 0.0,
+    "ari": 0.18742937700393683
+  },
+  {
+    "seed": 101,
+    "method": "hdbscan_50",
+    "clusters": 2,
+    "noise_share": 0.2047824523552679,
+    "ari": 0.008516724681411918
+  },
+  {
+    "seed": 101,
+    "method": "hdbscan_100",
+    "clusters": 2,
+    "noise_share": 0.5812657317511687,
+    "ari": 0.027735020104222335
+  },
+  {
+    "seed": 101,
+    "method": "hdbscan_200",
+    "clusters": 2,
+    "noise_share": 0.5812657317511687,
+    "ari": 0.027735020104222335
+  },
+  {
+    "seed": 102,
+    "method": "kmeans",
+    "clusters": 5,
+    "noise_share": 0.0,
+    "ari": 0.18959712933179457
+  },
+  {
+    "seed": 102,
+    "method": "hdbscan_50",
+    "clusters": 3,
+    "noise_share": 0.18276762402088773,
+    "ari": 0.0027273721184382306
+  },
+  {
+    "seed": 102,
+    "method": "hdbscan_100",
+    "clusters": 3,
+    "noise_share": 0.7241079199303743,
+    "ari": 0.04183938727720203
+  },
+  {
+    "seed": 102,
+    "method": "hdbscan_200",
+    "clusters": 3,
+    "noise_share": 0.7241079199303743,
+    "ari": 0.04183938727720203
+  },
+  {
+    "seed": 103,
+    "method": "kmeans",
+    "clusters": 5,
+    "noise_share": 0.0,
+    "ari": 0.20674324672597885
+  },
+  {
+    "seed": 103,
+    "method": "hdbscan_50",
+    "clusters": 2,
+    "noise_share": 0.24269422665716323,
+    "ari": 0.0035962285332105833
+  },
+  {
+    "seed": 103,
+    "method": "hdbscan_100",
+    "clusters": 3,
+    "noise_share": 0.7026015680684248,
+    "ari": 0.04798696865329131
+  },
+  {
+    "seed": 103,
+    "method": "hdbscan_200",
+    "clusters": 3,
+    "noise_share": 0.7026015680684248,
+    "ari": 0.04798696865329131
+  }
+]

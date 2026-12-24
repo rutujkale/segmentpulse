@@ -1,0 +1,9 @@
+# For hosting the dashboard (for example Streamlit Community Cloud).
+# For development, use: pip install -e ".[dev]"
+duckdb>=1.1
+numpy>=1.26
+pandas>=2.2
+plotly>=5.22
+pyarrow>=16
+pyyaml>=6
+streamlit>=1.50
