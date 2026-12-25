@@ -68,6 +68,16 @@ CHECKS = {
 }
 
 
+def festival_name(key: str) -> str:
+    return key.replace("_", " ").title().replace("Ipl", "IPL")
+
+
+def split_festivals(names: str | None, running: str | None) -> tuple[list[str], list[str]]:
+    """Split a drift row's festivals into those running this week and those just ended."""
+    now = running.split(", ") if running else []
+    return now, [f for f in (names.split(", ") if names else []) if f not in now]
+
+
 def segment_name(p: dict, population: dict) -> str:
     """A readable name from the profile, relative to all active customers that week."""
     place = "Metro" if p["tier1_share"] >= 0.5 else "Small-city" if p["tier1_share"] < 0.3 else ""
@@ -90,9 +100,12 @@ def segment_name(p: dict, population: dict) -> str:
 
 
 def build_input(
-    segment_id, name, week, profile: dict, changes: list[dict], label, festival, themes
+    segment_id, name, week, profile: dict, changes: list[dict], label, festivals, themes
 ):
-    """``changes`` are drift rows for this segment that passed their threshold."""
+    """``changes`` are drift rows for this segment that passed their threshold.
+
+    ``festivals`` holds two lists: those running this week and those that ended recently.
+    """
     keep = [
         "customers", "order_count", "avg_order_value", "discount_pct", "cod_share",
         "return_rate", "avg_rating", "tier1_share",
@@ -102,7 +115,8 @@ def build_input(
         "name": name,
         "week": int(week),
         "drift_label": label,
-        "festival_window": festival,
+        "festivals_running": festivals[0],
+        "festivals_ended_recently": festivals[1],
         "profile_last_8_weeks": {k: round(float(profile[k]), 2) for k in keep},
         "changes_vs_trailing_baseline": [
             {
@@ -145,7 +159,7 @@ def template(data: dict) -> dict:
         c = changes[0]
         note = {
             "seasonal": "in line with the same festival last year",
-            "seasonal_unverified": "during a festival window with no earlier year to compare",
+            "seasonal_unverified": "in or just after a festival with no earlier year to compare with",
             "returning": "back towards its usual level",
             "unexpected": "which the festival calendar does not explain",
         }.get(data["drift_label"], "")

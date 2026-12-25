@@ -7,34 +7,42 @@ import json
 import os
 from pathlib import Path
 
+import requests
+
 from .prompt import SCHEMA, SYSTEM, template, user_message
 from .validate import validate
 
 
-def anthropic_call(model: str):
-    """Return ask(messages) -> text, or None when there is no key or no SDK."""
-    if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+def llm_call(model: str, base_url: str):
+    """Return ask(messages) -> text, or None when LLM_API_KEY is not set.
+
+    Works with any provider that offers an OpenAI-style chat completions endpoint.
+    """
+    key = os.environ.get("LLM_API_KEY")
+    if not key:
         return None
-    try:
-        import anthropic
-    except ImportError:
-        return None
-    client = anthropic.Anthropic()
+    url = f"{(os.environ.get('LLM_BASE_URL') or base_url).rstrip('/')}/chat/completions"
 
     def ask(messages):
-        reply = client.messages.create(
-            model=model,
-            max_tokens=4000,
-            system=SYSTEM,
-            messages=messages,
-            output_config={
-                "effort": "low",
-                "format": {"type": "json_schema", "schema": SCHEMA},
+        reply = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {key}"},
+            json={
+                "model": model,
+                "messages": [{"role": "system", "content": SYSTEM}, *messages],
+                "response_format": {
+                    "type": "json_schema",
+                    "json_schema": {"name": "segment_summary", "strict": True, "schema": SCHEMA},
+                },
             },
+            timeout=60,
         )
-        if reply.stop_reason != "end_turn":
-            raise RuntimeError(f"no usable answer: {reply.stop_reason}")
-        return "".join(b.text for b in reply.content if b.type == "text")
+        if reply.status_code != 200:
+            raise RuntimeError(f"HTTP {reply.status_code}")
+        choice = reply.json()["choices"][0]
+        if choice.get("finish_reason") != "stop" or not choice["message"].get("content"):
+            raise RuntimeError(f"no usable answer: {choice.get('finish_reason')}")
+        return choice["message"]["content"]
 
     return ask
 

@@ -13,3 +13,7 @@ data/processed/
 data/external/
 build/
 dist/
+
+# Private planning notes, kept on this computer only
+PROJECT_PLAN.md
+progress/phase-6-ship.md

@@ -4,7 +4,27 @@ from __future__ import annotations
 
 import requests
 
-from ..summarize.prompt import CHECKS, LABELS, show
+from ..summarize.prompt import CHECKS, LABELS, festival_name, show, split_festivals
+
+
+def _festival_line(r: dict) -> str:
+    """Say which festivals are running, which have ended, and what happened last year."""
+    if not r["festival"]:
+        return "No festival is running or has just ended."
+    running, ended = split_festivals(r["festival"], r["festival_running"])
+    parts = []
+    if running:
+        parts.append(f"Festival running: {', '.join(map(festival_name, running))}.")
+    if ended:
+        parts.append(f"Festival ended recently: {', '.join(map(festival_name, ended))}.")
+    change, past = f"{100 * r['relative_change']:+.0f}%", r["last_year_change"]
+    if past is None:
+        parts.append(f"The change is {change}. There is no earlier year to compare with.")
+    elif abs(past) < 0.005:
+        parts.append(f"The change is {change}, with no similar change at that time last year.")
+    else:
+        parts.append(f"The change is {change}, against {100 * past:+.0f}% at that time last year.")
+    return " ".join(parts)
 
 
 def format_alert(decision: dict, names: dict, themes: dict | None = None) -> str:
@@ -16,14 +36,7 @@ def format_alert(decision: dict, names: dict, themes: dict | None = None) -> str
         f"{LABELS[metric][0].upper() + LABELS[metric][1:]}: "
         f"{show(metric, r['before'])} -> {show(metric, r['after'])}{psi}",
     ]
-    if r["festival"]:
-        past = r["last_year_change"] or 0.0
-        lines.append(
-            f"Festival window active ({r['festival'].replace('_', ' ').title().replace('Ipl', 'IPL')}), but the change is "
-            f"{100 * r['relative_change']:+.0f}% against {100 * past:+.0f}% last year."
-        )
-    else:
-        lines.append("No festival window active.")
+    lines.append(_festival_line(r))
     others = [s for s in decision["segments"] if s != seg]
     if others:
         lines.append("Also seen in: " + ", ".join(f"{s} {names.get(s, '')}" for s in others))

@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..segment.tracker import METRICS, WeekRecord
+from ..calendar import active_windows
+from ..segment.tracker import METRICS, RETURN_LAG_DAYS, WeekRecord
 from .metrics import psi, psi_noise_floor
-from .seasonality import RETURNING, STABLE, UNEXPECTED, classify
+from .seasonality import RETURNING, SEASONAL, STABLE, UNEXPECTED, UNVERIFIED, classify
 
 
 class DriftDetector:
@@ -18,6 +19,7 @@ class DriftDetector:
         self.sizes: dict[int, dict] = {}
         self.flagged: set = set()  # (week, segment, metric) labelled unexpected
         self.history: dict = {}  # (week, segment, metric) -> relative change
+        self.last_move: dict = {}  # (segment, metric) -> latest change: week, before, sign
 
     def _baseline_weeks(self, week, seg, metric, source):
         """Latest clean weeks before the recent window.
@@ -138,17 +140,64 @@ class DriftDetector:
 
     def _label(self, r):
         p = self.p
-        r["festival"], r["last_year_change"] = None, None
+        # "festival" also names festivals that ended up to six weeks ago, because their end is
+        # still in the baseline. "festival_running" names only those under way this week.
+        r["festival"], r["festival_running"], r["last_year_change"] = None, None, None
         too_small = self.sizes[r["week"]].get(r["segment_id"], 0) < p["min_segment_size"]
         if not r["changed"] or (too_small and r["segment_id"] != "ALL"):
             r["label"] = STABLE
         elif not p["festival_logic"]:
             r["label"] = UNEXPECTED
+        elif p["festival_logic"] == "mute":  # baseline: ignore everything near a festival
+            muted = active_windows(self.windows, r["week"], p["mute_echo_weeks"])
+            r["label"] = SEASONAL if muted else UNEXPECTED
         else:
             echo = p["baseline_weeks"] + p["recent_weeks"]
             r["label"], r["festival"], r["last_year_change"] = classify(
                 r["week"], r["segment_id"], r["metric"], r["relative_change"],
                 self.history, self.windows, echo, p["seasonal_tolerance"],
             )  # fmt: skip
-        if r["label"] == UNEXPECTED and self._is_returning(r):
+        if r["festival"]:
+            now = {w.festival for w in active_windows(self.windows, r["week"])}
+            running = [f for f in r["festival"].split(", ") if f in now]
+            r["festival_running"] = ", ".join(running) or None
+        if r["label"] == UNVERIFIED and p["aftermath_rule"] and self._festival_is_over(r):
+            # A festival that has ended can explain a return to normal, but not a move away.
+            r["label"] = UNEXPECTED
+        if r["label"] == UNEXPECTED and (self._is_returning(r) or self._is_reversal(r)):
             r["label"] = RETURNING
+        if r["changed"]:
+            self._remember_move(r)
+
+    def _remember_move(self, r):
+        """Keep the level a change started from, for as long as it lasts."""
+        key, sign = (r["segment_id"], r["metric"]), np.sign(r["relative_change"])
+        last = self.last_move.get(key)
+        if last and last["sign"] == sign and r["week"] - last["week"] <= self.p["cooldown_weeks"]:
+            last["week"] = r["week"]
+        elif r["label"] != RETURNING:
+            self.last_move[key] = {"week": r["week"], "before": r["before"], "sign": sign}
+
+    def _is_reversal(self, r) -> bool:
+        """True if this undoes a recent change and ends near the level that one started from.
+
+        Unlike the usual level, this also works early on and for segments whose level
+        swings a lot over half a year.
+        """
+        last = self.last_move.get((r["segment_id"], r["metric"]))
+        if last is None or last["sign"] == np.sign(r["relative_change"]):
+            return False
+        if r["week"] - last["week"] > self.p["reversal_weeks"]:
+            return False
+        gap = abs(r["before"] - last["before"])
+        return abs(r["after"] - last["before"]) < self.p["returning_ratio"] * gap
+
+    def _festival_is_over(self, r) -> bool:
+        """True if the recent weeks hold no festival activity and the usual level is known."""
+        if r["metric"] == "segment_size":  # built on eight weeks, so it reacts late
+            return False
+        lag = RETURN_LAG_DAYS // 7 if r["metric"] == "returns" else 0
+        reach = self.p["recent_weeks"] - 1 + lag
+        if active_windows(self.windows, r["week"], reach):
+            return False
+        return self._usual_level(r["week"], r["segment_id"], r["metric"]) is not None

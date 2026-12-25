@@ -1,31 +1,121 @@
-detector,seed,year2_events,year2_caught,year2_alerts,year2_true_alerts,events,caught,alerts,true_alerts,false_alerts,blind_misses,quiet_weeks,quiet_alerts,weeks,unexpected_ok,unexpected_n,seasonal_ok,seasonal_n,unverified
-SegmentPulse,301,4,3,4,4,6,3,5,4,1,2,4,0,91,40,51,18,18,76
-SegmentPulse,302,5,4,6,4,7,4,6,4,2,2,5,0,91,81,99,13,18,65
-SegmentPulse,303,5,3,3,3,7,3,3,3,0,3,10,0,91,25,39,43,43,79
-SegmentPulse,304,5,3,3,3,7,4,4,4,0,1,4,0,91,51,56,60,60,64
-SegmentPulse,305,5,2,4,3,7,2,4,3,1,2,1,0,91,41,46,47,49,72
-SegmentPulse,306,5,2,3,2,7,3,4,3,1,1,7,0,91,34,42,42,46,63
-SegmentPulse,307,4,3,3,3,6,4,4,4,0,1,10,0,91,28,30,30,30,113
-SegmentPulse,308,5,5,6,5,7,5,8,5,3,1,0,0,91,39,42,48,49,87
-SegmentPulse,309,5,4,5,4,7,4,5,4,1,1,9,0,91,76,76,46,47,59
-SegmentPulse,310,5,5,6,5,7,5,6,5,1,2,7,0,91,57,69,43,44,104
-No festival logic (same tuning effort),301,4,3,3,3,6,4,5,4,1,0,4,0,91,95,97,5,11,0
-No festival logic (same tuning effort),302,5,5,8,5,7,6,10,6,4,0,5,0,91,118,122,6,13,0
-No festival logic (same tuning effort),303,5,4,6,4,7,6,11,6,5,0,10,0,91,57,57,7,24,0
-No festival logic (same tuning effort),304,5,3,5,3,7,5,9,5,4,0,4,0,91,69,69,8,37,0
-No festival logic (same tuning effort),305,5,3,6,3,7,4,9,4,5,0,1,0,91,43,43,9,44,0
-No festival logic (same tuning effort),306,5,1,5,1,7,2,8,2,6,0,7,0,91,35,37,8,29,0
-No festival logic (same tuning effort),307,4,3,4,3,6,5,8,5,3,0,10,1,91,52,52,7,33,0
-No festival logic (same tuning effort),308,5,4,5,4,7,5,8,5,3,0,0,0,91,62,66,6,24,0
-No festival logic (same tuning effort),309,5,5,7,5,7,5,8,5,3,0,9,0,91,85,85,7,23,0
-No festival logic (same tuning effort),310,5,4,6,4,7,6,11,6,5,0,7,0,91,61,61,6,35,0
-"Textbook PSI 0.25, no festival logic",301,4,3,4,3,6,4,5,4,1,0,4,0,91,78,78,0,10,0
-"Textbook PSI 0.25, no festival logic",302,5,4,7,5,7,5,8,6,2,0,5,0,91,113,113,0,8,0
-"Textbook PSI 0.25, no festival logic",303,5,4,7,4,7,6,10,6,4,0,10,0,91,42,42,0,26,0
-"Textbook PSI 0.25, no festival logic",304,5,2,7,2,7,3,9,3,6,0,4,0,91,50,50,0,38,0
-"Textbook PSI 0.25, no festival logic",305,5,2,6,2,7,2,9,2,7,0,1,1,91,39,39,0,22,0
-"Textbook PSI 0.25, no festival logic",306,5,1,5,1,7,2,7,2,5,0,7,0,91,38,38,0,32,0
-"Textbook PSI 0.25, no festival logic",307,4,1,3,1,6,3,7,3,4,0,10,1,91,47,47,0,17,0
-"Textbook PSI 0.25, no festival logic",308,5,4,8,4,7,4,9,4,5,0,0,0,91,47,47,0,22,0
-"Textbook PSI 0.25, no festival logic",309,5,4,8,4,7,4,9,4,5,0,9,0,91,68,68,0,30,0
-"Textbook PSI 0.25, no festival logic",310,5,3,7,3,7,3,10,3,7,0,7,0,91,43,43,0,25,0
+detector,seed,year2_events,year2_caught,year2_alerts,year2_true_alerts,events,caught,alerts,true_alerts,false_alerts,blind_misses,reviews,true_reviews,surfaced,quiet_weeks,quiet_alerts,weeks,unexpected_ok,unexpected_n,seasonal_ok,seasonal_n,unverified
+SegmentPulse,501,5,3,5,4,7,3,10,4,6,1,10,0,3,7,4,91,52,56,36,53,39
+SegmentPulse,502,5,3,15,5,7,3,16,5,11,2,18,1,4,3,1,91,74,86,28,83,107
+SegmentPulse,503,4,3,3,3,6,3,3,3,0,1,9,1,4,10,0,91,42,57,31,31,35
+SegmentPulse,504,5,3,3,3,7,4,4,4,0,1,8,1,5,11,0,91,65,69,34,34,69
+SegmentPulse,505,5,5,6,5,7,5,7,5,2,2,11,2,7,15,2,91,46,69,10,14,90
+SegmentPulse,506,5,4,7,5,7,4,7,5,2,1,10,2,5,4,0,91,32,70,20,30,66
+SegmentPulse,507,4,2,4,3,6,3,5,4,1,1,11,1,4,10,0,91,61,69,49,50,70
+SegmentPulse,508,5,2,8,2,7,2,8,2,6,1,15,3,3,7,0,91,6,7,28,43,67
+SegmentPulse,509,5,4,5,4,7,4,7,4,3,1,10,1,5,5,0,91,30,35,46,51,70
+SegmentPulse,510,5,1,3,1,7,2,4,2,2,1,8,1,3,6,1,91,16,24,33,33,49
+SegmentPulse,511,4,2,2,2,6,3,3,3,0,1,9,1,4,11,0,91,56,64,44,44,56
+SegmentPulse,512,5,2,2,2,7,3,3,3,0,2,10,2,5,7,0,91,27,38,28,28,50
+SegmentPulse,513,4,2,3,2,6,2,4,2,2,1,8,1,3,12,1,91,19,40,36,36,45
+SegmentPulse,514,5,4,6,6,7,4,6,6,0,2,8,2,6,4,0,91,51,55,37,37,59
+SegmentPulse,515,5,4,5,4,7,4,5,4,1,2,11,2,6,9,0,91,37,44,29,29,43
+SegmentPulse,516,5,3,3,3,7,4,4,4,0,1,9,2,5,1,0,91,39,47,33,33,52
+SegmentPulse,517,4,3,3,3,6,3,3,3,0,1,11,1,4,5,0,91,19,23,41,41,69
+SegmentPulse,518,5,4,6,5,7,5,7,6,1,1,10,2,6,12,0,91,59,81,18,18,87
+SegmentPulse,519,5,3,7,3,7,3,8,3,5,3,13,2,5,12,0,91,20,40,15,25,71
+SegmentPulse,520,5,4,5,4,7,5,6,5,1,1,8,1,6,11,0,91,26,39,41,42,53
+SegmentPulse,521,4,4,12,4,6,5,16,5,11,0,11,0,5,12,5,91,31,36,42,70,34
+SegmentPulse,522,5,3,5,3,7,4,6,4,2,1,10,1,5,5,0,91,19,27,31,33,44
+SegmentPulse,523,5,2,2,2,7,3,4,3,1,1,9,1,4,10,0,91,27,32,34,34,37
+SegmentPulse,524,5,4,5,5,7,5,7,6,1,1,10,3,6,9,0,91,60,69,29,29,50
+SegmentPulse,525,5,4,4,4,7,5,5,5,0,1,10,1,6,12,0,91,36,40,51,51,62
+SegmentPulse,526,5,4,5,5,7,5,6,6,0,2,9,3,7,5,0,91,56,60,35,35,77
+SegmentPulse,527,4,2,3,2,6,4,5,4,1,0,11,2,4,11,0,91,23,29,31,31,71
+SegmentPulse,528,5,2,6,2,7,2,7,2,5,1,8,3,3,6,2,91,40,55,51,70,39
+SegmentPulse,529,5,3,4,4,7,3,4,4,0,2,10,3,5,7,0,91,26,41,10,10,78
+SegmentPulse,530,5,1,4,1,7,3,6,3,3,1,9,1,4,8,0,91,21,51,35,45,52
+"Same detector, no calendar",501,5,2,7,3,7,2,13,3,10,0,0,0,2,7,4,91,49,49,15,53,0
+"Same detector, no calendar",502,5,3,12,4,7,5,21,6,15,0,0,0,5,3,1,91,93,97,17,104,0
+"Same detector, no calendar",503,4,2,6,2,6,3,8,3,5,0,0,0,3,10,0,91,52,54,4,29,0
+"Same detector, no calendar",504,5,3,4,3,7,5,8,5,3,0,0,0,5,11,0,91,70,70,17,40,0
+"Same detector, no calendar",505,5,4,7,4,7,6,11,6,5,0,0,0,6,15,1,91,92,92,5,23,0
+"Same detector, no calendar",506,5,4,6,4,7,5,9,5,4,0,0,0,5,4,0,91,71,75,4,22,0
+"Same detector, no calendar",507,4,2,6,2,6,3,11,3,8,0,0,0,3,10,0,91,75,80,7,47,0
+"Same detector, no calendar",508,5,2,6,2,7,3,12,4,8,0,0,0,3,7,0,91,27,27,9,54,0
+"Same detector, no calendar",509,5,3,6,3,7,4,9,4,5,0,0,0,4,5,0,91,44,46,14,43,0
+"Same detector, no calendar",510,5,1,3,1,7,3,6,3,3,0,0,0,3,6,0,91,20,26,13,22,0
+"Same detector, no calendar",511,4,2,4,2,6,3,7,3,4,0,0,0,3,11,0,91,60,64,10,32,0
+"Same detector, no calendar",512,5,3,5,3,7,5,8,5,3,0,0,0,5,7,0,91,42,48,3,22,0
+"Same detector, no calendar",513,4,2,6,2,6,2,8,2,6,0,0,0,2,12,0,91,24,26,8,30,0
+"Same detector, no calendar",514,5,3,7,4,7,5,12,6,6,0,0,0,5,4,0,91,62,67,9,37,0
+"Same detector, no calendar",515,5,3,6,3,7,5,9,5,4,0,0,0,5,9,0,91,48,48,6,22,0
+"Same detector, no calendar",516,5,3,5,3,7,4,8,4,4,0,0,0,4,1,0,91,33,36,5,28,0
+"Same detector, no calendar",517,4,3,5,3,6,4,8,4,4,0,0,0,4,5,0,91,35,36,10,37,0
+"Same detector, no calendar",518,5,3,4,3,7,5,8,5,3,0,0,0,5,12,0,91,84,88,8,32,0
+"Same detector, no calendar",519,5,3,7,3,7,3,14,3,11,0,0,0,3,12,0,91,73,76,8,65,0
+"Same detector, no calendar",520,5,4,6,4,7,5,9,5,4,0,0,0,5,11,0,91,49,52,5,26,0
+"Same detector, no calendar",521,4,3,9,3,6,4,16,4,12,0,0,0,4,12,4,91,33,33,18,70,0
+"Same detector, no calendar",522,5,4,7,4,7,6,9,6,3,0,0,0,6,5,0,91,38,44,5,14,0
+"Same detector, no calendar",523,5,2,4,2,7,3,7,3,4,0,0,0,3,10,0,91,38,39,3,15,0
+"Same detector, no calendar",524,5,4,5,4,7,6,9,7,2,0,0,0,6,9,0,91,62,69,6,19,0
+"Same detector, no calendar",525,5,3,6,3,7,4,9,4,5,0,0,0,4,12,0,91,50,50,10,45,0
+"Same detector, no calendar",526,5,5,7,5,7,7,11,7,4,0,0,0,7,5,0,91,78,85,7,37,0
+"Same detector, no calendar",527,4,2,4,2,6,4,8,4,4,0,0,0,4,11,0,91,35,36,14,30,0
+"Same detector, no calendar",528,5,3,10,3,7,4,12,4,8,0,0,0,4,6,1,91,36,42,9,47,0
+"Same detector, no calendar",529,5,3,4,3,7,4,7,4,3,0,0,0,4,7,0,91,75,75,8,17,0
+"Same detector, no calendar",530,5,2,4,2,7,4,8,4,4,0,0,0,4,8,0,91,51,56,8,34,0
+"Same detector, muted during festivals",501,5,2,6,5,7,2,11,5,6,0,0,0,2,7,4,91,28,52,54,70,0
+"Same detector, muted during festivals",502,5,2,15,3,7,3,19,4,15,0,0,0,3,3,1,91,43,100,82,113,0
+"Same detector, muted during festivals",503,4,1,2,1,6,1,2,1,1,0,0,0,1,10,0,91,5,35,45,46,0
+"Same detector, muted during festivals",504,5,2,2,2,7,4,4,4,0,0,0,0,4,11,0,91,23,55,70,70,0
+"Same detector, muted during festivals",505,5,4,5,4,7,4,5,4,1,0,0,0,4,15,0,91,19,78,41,47,0
+"Same detector, muted during festivals",506,5,2,4,3,7,2,4,3,1,0,0,0,2,4,0,91,37,78,46,47,0
+"Same detector, muted during festivals",507,4,2,4,3,6,3,7,4,3,0,0,0,3,10,0,91,33,76,80,87,0
+"Same detector, muted during festivals",508,5,2,5,3,7,2,6,3,3,0,0,0,2,7,0,91,5,20,57,62,0
+"Same detector, muted during festivals",509,5,2,2,2,7,2,4,2,2,0,0,0,2,5,0,91,9,34,72,78,0
+"Same detector, muted during festivals",510,5,1,2,1,7,2,3,2,1,0,0,0,2,6,0,91,12,25,61,61,0
+"Same detector, muted during festivals",511,4,1,2,1,6,2,3,2,1,0,0,0,2,11,0,91,19,55,71,72,0
+"Same detector, muted during festivals",512,5,2,2,2,7,4,4,4,0,0,0,0,4,7,0,91,27,48,47,47,0
+"Same detector, muted during festivals",513,4,1,2,1,6,2,3,2,1,0,0,0,2,12,0,91,6,33,59,59,0
+"Same detector, muted during festivals",514,5,2,4,4,7,2,4,4,0,0,0,0,2,4,0,91,31,59,63,63,0
+"Same detector, muted during festivals",515,5,2,3,2,7,2,3,2,1,0,0,0,2,9,0,91,25,47,44,44,0
+"Same detector, muted during festivals",516,5,2,2,2,7,3,3,3,0,0,0,0,3,1,0,91,9,33,58,58,0
+"Same detector, muted during festivals",517,4,2,3,2,6,2,3,2,1,0,0,0,2,5,0,91,15,32,73,73,0
+"Same detector, muted during festivals",518,5,3,3,3,7,4,4,4,0,0,0,0,4,12,0,91,30,80,49,49,0
+"Same detector, muted during festivals",519,5,1,5,1,7,1,7,1,6,0,0,0,1,12,1,91,7,51,44,54,0
+"Same detector, muted during festivals",520,5,2,2,2,7,2,2,2,0,0,0,0,2,11,0,91,7,40,62,62,0
+"Same detector, muted during festivals",521,4,1,6,1,6,2,10,2,8,0,0,0,2,12,6,91,7,25,61,76,0
+"Same detector, muted during festivals",522,5,3,4,3,7,4,5,4,1,0,0,0,4,5,0,91,16,42,36,37,0
+"Same detector, muted during festivals",523,5,2,2,2,7,3,3,3,0,0,0,0,3,10,0,91,25,36,32,32,0
+"Same detector, muted during festivals",524,5,3,5,4,7,4,7,5,2,0,0,0,4,9,0,91,30,73,43,43,0
+"Same detector, muted during festivals",525,5,2,2,2,7,2,2,2,0,0,0,0,2,12,0,91,6,35,76,76,0
+"Same detector, muted during festivals",526,5,3,3,3,7,4,4,4,0,0,0,0,4,5,0,91,32,78,68,68,0
+"Same detector, muted during festivals",527,4,2,2,2,6,4,4,4,0,0,0,0,4,11,0,91,23,39,71,71,0
+"Same detector, muted during festivals",528,5,1,7,1,7,2,8,2,6,0,0,0,2,6,0,91,39,57,60,78,0
+"Same detector, muted during festivals",529,5,1,2,2,7,1,3,2,1,0,0,0,1,7,0,91,16,56,31,32,0
+"Same detector, muted during festivals",530,5,1,1,1,7,3,3,3,0,0,0,0,3,8,0,91,39,61,65,65,0
+"Textbook PSI 0.25, no calendar",501,5,3,7,4,7,3,9,4,5,0,0,0,3,7,1,91,34,34,0,41,0
+"Textbook PSI 0.25, no calendar",502,5,3,13,4,7,5,19,6,13,0,0,0,5,3,1,91,59,59,0,74,0
+"Textbook PSI 0.25, no calendar",503,4,2,5,2,6,2,6,2,4,0,0,0,2,10,0,91,29,29,0,18,0
+"Textbook PSI 0.25, no calendar",504,5,3,6,3,7,4,8,4,4,0,0,0,4,11,0,91,55,55,0,18,0
+"Textbook PSI 0.25, no calendar",505,5,5,7,5,7,7,10,7,3,0,0,0,7,15,1,91,76,76,0,26,0
+"Textbook PSI 0.25, no calendar",506,5,2,5,3,7,3,9,4,5,0,0,0,3,4,0,91,56,56,0,16,0
+"Textbook PSI 0.25, no calendar",507,4,2,6,2,6,4,13,4,9,0,0,0,4,10,1,91,86,86,0,43,0
+"Textbook PSI 0.25, no calendar",508,5,2,5,2,7,3,10,3,7,0,0,0,3,7,1,91,25,25,0,33,0
+"Textbook PSI 0.25, no calendar",509,5,4,6,4,7,5,9,5,4,0,0,0,5,5,0,91,29,29,0,17,0
+"Textbook PSI 0.25, no calendar",510,5,1,6,1,7,2,10,2,8,0,0,0,2,6,0,91,10,10,0,29,0
+"Textbook PSI 0.25, no calendar",511,4,3,6,3,6,4,10,4,6,0,0,0,4,11,1,91,63,63,0,37,0
+"Textbook PSI 0.25, no calendar",512,5,1,5,1,7,3,8,3,5,0,0,0,3,7,0,91,33,33,0,30,0
+"Textbook PSI 0.25, no calendar",513,4,0,3,0,6,0,5,0,5,0,0,0,0,12,0,91,10,10,0,14,0
+"Textbook PSI 0.25, no calendar",514,5,3,5,3,7,3,7,3,4,0,0,0,3,4,0,91,48,48,0,38,0
+"Textbook PSI 0.25, no calendar",515,5,2,6,2,7,4,11,4,7,0,0,0,4,9,0,91,20,20,0,22,0
+"Textbook PSI 0.25, no calendar",516,5,3,6,3,7,4,8,4,4,0,0,0,4,1,0,91,23,23,0,18,0
+"Textbook PSI 0.25, no calendar",517,4,2,6,2,6,3,10,3,7,0,0,0,3,5,0,91,22,22,0,28,0
+"Textbook PSI 0.25, no calendar",518,5,2,4,2,7,4,9,4,5,0,0,0,4,12,0,91,83,83,0,19,0
+"Textbook PSI 0.25, no calendar",519,5,3,6,4,7,3,11,4,7,0,0,0,3,12,0,91,55,55,0,39,0
+"Textbook PSI 0.25, no calendar",520,5,3,6,3,7,4,8,4,4,0,0,0,4,11,0,91,52,52,0,34,0
+"Textbook PSI 0.25, no calendar",521,4,2,8,2,6,3,12,3,9,0,0,0,3,12,2,91,25,25,0,50,0
+"Textbook PSI 0.25, no calendar",522,5,4,7,4,7,6,10,6,4,0,0,0,6,5,0,91,40,40,0,15,0
+"Textbook PSI 0.25, no calendar",523,5,1,6,1,7,3,10,3,7,0,0,0,3,10,0,91,20,20,0,21,0
+"Textbook PSI 0.25, no calendar",524,5,4,8,4,7,5,11,5,6,0,0,0,5,9,0,91,38,38,0,25,0
+"Textbook PSI 0.25, no calendar",525,5,3,6,3,7,4,9,4,5,0,0,0,4,12,0,91,35,35,0,37,0
+"Textbook PSI 0.25, no calendar",526,5,4,8,4,7,6,11,6,5,0,0,0,6,5,0,91,66,66,0,29,0
+"Textbook PSI 0.25, no calendar",527,4,1,8,1,6,2,10,2,8,0,0,0,2,11,0,91,25,25,0,30,0
+"Textbook PSI 0.25, no calendar",528,5,3,9,3,7,4,12,4,8,0,0,0,4,6,0,91,15,15,0,34,0
+"Textbook PSI 0.25, no calendar",529,5,2,5,2,7,3,8,3,5,0,0,0,3,7,0,91,58,58,0,29,0
+"Textbook PSI 0.25, no calendar",530,5,2,3,2,7,4,8,4,4,0,0,0,4,8,0,91,26,26,0,27,0

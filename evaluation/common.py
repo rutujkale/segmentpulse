@@ -1,8 +1,9 @@
 """Shared evaluation runs. This is the only place that joins results with the truth.
 
 Development seeds tune settings. Test seeds are used once, for the reported numbers.
-Seeds 201 to 210 were the first test set. The detector was changed after that round, so they
-are retired and fresh seeds are used (see docs/evaluation/first_round).
+The detector was changed after each earlier round, so those seeds (201 to 210, 301 to 310 and
+401 to 430) no longer count as unseen. Alerts are now scored on 501 to 530. The segmentation
+code did not change, so segments and ablations stay on 301 to 310.
 Every seed has its own customers, orders and planted events.
 """
 
@@ -32,7 +33,8 @@ from segmentpulse.simulate.generate import generate  # noqa: E402
 from .baseline import rfm_matrix  # noqa: E402
 
 DEV_SEEDS = list(range(101, 113))
-TEST_SEEDS = list(range(301, 311))
+TEST_SEEDS = list(range(501, 531))
+ABLATION_SEEDS = list(range(301, 311))
 CACHE = PROCESSED / "eval"
 VARIANTS = {
     "full": {},

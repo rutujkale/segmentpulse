@@ -45,7 +45,18 @@ def score(result: dict, overrides: dict | None = None) -> dict:
     ev = result["events"]
     ev = ev[(ev["kind"] == "unexpected") & (ev["start_week"] >= first)]
     alerts = [d for d in decisions if d["action"] == "alert"]
+    reviews = [d for d in decisions if d["action"] == "review"]
     hits, delays, true_alerts, true_list = set(), {}, 0, []
+    review_hits, true_reviews = set(), 0
+    for a in reviews:
+        found = {
+            e.event_id
+            for e in ev.itertuples()
+            if e.start_week <= a["week"] <= e.end_week + GRACE_WEEKS
+            and (a["metric"], a["direction"]) in EXPECTED[e.change]
+        }
+        review_hits |= found
+        true_reviews += bool(found)
     for a in alerts:
         matched = False
         for e in ev.itertuples():
@@ -108,6 +119,9 @@ def score(result: dict, overrides: dict | None = None) -> dict:
         "true_alerts": true_alerts,
         "false_alerts": len(alerts) - true_alerts,
         "blind_misses": blind,
+        "reviews": len(reviews),
+        "true_reviews": true_reviews,
+        "surfaced": len(hits | review_hits),
         "delays": list(delays.values()),
         "quiet_weeks": len(quiet),
         "quiet_alerts": sum(a["week"] in quiet for a in alerts),
@@ -152,6 +166,11 @@ def summarise(scores: list[dict]) -> dict:
         "alerts": int(df["alerts"].sum()),
         "false_alerts": int(df["false_alerts"].sum()),
         "blind_misses": int(df["blind_misses"].sum()),
+        "reviews": int(df["reviews"].sum()),
+        "true_reviews": int(df["true_reviews"].sum()),
+        "reviews_per_year": 52 * df["reviews"].sum() / df["weeks"].sum(),
+        "surfaced": int(df["surfaced"].sum()),
+        "surfaced_recall": df["surfaced"].sum() / df["events"].sum(),
         "false_per_year": 52 * df["false_alerts"].sum() / df["weeks"].sum(),
         "delay_mean": float(np.mean(delays)) if delays else np.nan,
         "delay_sd": float(np.std(delays)) if delays else np.nan,
@@ -169,12 +188,50 @@ def summarise(scores: list[dict]) -> dict:
     }
 
 
+def pooled(scores: list[dict]) -> dict:
+    """The headline numbers with all datasets added together."""
+    t = {k: sum(s[k] for s in scores) for k in (
+        "true_alerts", "alerts", "caught", "events", "false_alerts", "weeks")}  # fmt: skip
+    p, r = t["true_alerts"] / max(t["alerts"], 1), t["caught"] / t["events"]
+    return {
+        "precision": p,
+        "recall": r,
+        "f1": 2 * p * r / max(p + r, 1e-9),
+        "false_per_year": 52 * t["false_alerts"] / t["weeks"],
+    }
+
+
+def intervals(ours: list[dict], other: list[dict] | None = None, draws: int = 5000) -> dict:
+    """95% bootstrap intervals over datasets, for ours or for the difference ours - other.
+
+    Whole datasets are resampled, and both detectors always see the same ones.
+    """
+    rng = np.random.default_rng(0)
+    n, rows = len(ours), []
+    for _ in range(draws):
+        pick = rng.integers(0, n, n)
+        a = pooled([ours[i] for i in pick])
+        b = pooled([other[i] for i in pick]) if other else dict.fromkeys(a, 0.0)
+        rows.append({k: a[k] - b[k] for k in a})
+    df = pd.DataFrame(rows)
+    a, b = pooled(ours), pooled(other) if other else None
+    return {
+        k: {
+            "value": a[k] - (b[k] if b else 0.0),
+            "low": float(df[k].quantile(0.025)),
+            "high": float(df[k].quantile(0.975)),
+        }
+        for k in a
+    }
+
+
 GRID = {
     "drift.psi_alert": [0.05, 0.08, 0.10, 0.15],
     "drift.size_change_alert": [0.3, 0.5],
     "drift.noise_multiplier": [2.0, 3.0],
-    "drift.seasonal_tolerance": [0.75, 1.0, 1.5],
-    "drift.returning_ratio": [0.5, 0.8],
+    "drift.seasonal_tolerance": [1.0, 1.5],
+    "drift.returning_ratio": [0.8, 1.0],
+    "drift.reversal_weeks": [0, 8, 12],
 }
 
 
@@ -188,26 +245,29 @@ def _seed_grid(job):
     return [score(result, o) for o in combos]
 
 
-def tune(results: list[dict], festival_logic: bool = True) -> tuple[dict, pd.DataFrame]:
+MODES = {
+    # Every detector gets a grid search over its own settings.
+    "ours": {"drift.festival_logic": [True]},
+    "no_festival_logic": {"drift.festival_logic": [False]},
+    "mute": {"drift.festival_logic": ["mute"], "drift.mute_echo_weeks": [0, 1]},
+}
+
+
+def tune(results: list[dict], mode: str = "ours") -> tuple[dict, pd.DataFrame]:
     """Grid search on development seeds by pooled F1; ties go to fewer false alerts."""
     from concurrent.futures import ProcessPoolExecutor
 
-    grid = dict(GRID)
-    if not festival_logic:
+    grid = {**GRID, **MODES[mode]}
+    if mode != "ours":
         grid.pop("drift.seasonal_tolerance")
-    keys = list(grid)
-    combos = [
-        {**dict(zip(keys, v, strict=True)), "drift.festival_logic": festival_logic}
-        for v in itertools.product(*grid.values())
-    ]
+    combos = [dict(zip(grid, v, strict=True)) for v in itertools.product(*grid.values())]
     with ProcessPoolExecutor(4) as ex:
         per_seed = list(ex.map(_seed_grid, [(r, combos) for r in results]))
     table = []
     for i, o in enumerate(combos):
         s = summarise([p[i] for p in per_seed])
-        table.append({**o, **{k: s[k] for k in (
+        table.append({"combo": i, **o, **{k: s[k] for k in (
             "pooled_f1", "precision_mean", "recall_mean", "false_alerts", "caught", "events",
-            "delay_mean")}})  # fmt: skip
+            "surfaced", "reviews", "delay_mean")}})  # fmt: skip
     df = pd.DataFrame(table).sort_values(["pooled_f1", "false_alerts"], ascending=[False, True])
-    return {k: df.iloc[0][k].item() if hasattr(df.iloc[0][k], "item") else df.iloc[0][k]
-            for k in [*keys, "drift.festival_logic"]}, df  # fmt: skip
+    return combos[int(df.iloc[0]["combo"])], df.drop(columns="combo")

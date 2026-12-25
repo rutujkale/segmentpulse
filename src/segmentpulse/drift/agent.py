@@ -6,7 +6,7 @@ evidence, asks for wording and logs why it did or did not alert.
 
 from __future__ import annotations
 
-from .seasonality import UNEXPECTED
+from .seasonality import UNEXPECTED, UNVERIFIED
 
 
 class Incidents:
@@ -20,6 +20,7 @@ class Incidents:
     def __init__(self, cfg: dict):
         self.p = cfg["drift"]
         self.open: dict = {}  # (metric, sign) -> state
+        self.reviews: dict = {}  # (metric, sign) -> week last seen
 
     def step(self, week: int, rows: list[dict]) -> list[dict]:
         """Return a decision per issue seen this week."""
@@ -59,6 +60,41 @@ class Incidents:
                     "segments": [r["segment_id"] for r in found],
                     "action": action,
                     "reason": reason,
+                    "main": found[0],
+                }
+            )
+        return decisions + self._reviews(week, rows)
+
+    def _reviews(self, week: int, rows: list[dict]) -> list[dict]:
+        """Changes in a festival with no earlier year go on a review list, once per issue.
+
+        They are too uncertain to interrupt anyone, but hiding them would hide real problems.
+        """
+        groups: dict = {}
+        for r in rows:
+            if r["label"] == UNVERIFIED:
+                sign = "up" if r["relative_change"] > 0 else "down"
+                groups.setdefault((r["metric"], sign), []).append(r)
+        decisions = []
+        for key, found in groups.items():
+            alerted = any(
+                s["alerted"] and week - s["last_seen"] <= self.p["cooldown_weeks"]
+                for s in [self.open.get(key)]
+                if s
+            )
+            seen = self.reviews.get(key)
+            self.reviews[key] = week
+            if alerted or (seen is not None and week - seen <= self.p["cooldown_weeks"]):
+                continue
+            found = sorted(found, key=lambda r: -(r["psi"] or abs(r["relative_change"])))
+            decisions.append(
+                {
+                    "week": week,
+                    "metric": key[0],
+                    "direction": key[1],
+                    "segments": [r["segment_id"] for r in found],
+                    "action": "review",
+                    "reason": "festival window with no earlier year to compare with",
                     "main": found[0],
                 }
             )

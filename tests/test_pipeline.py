@@ -36,7 +36,7 @@ def slack():
 @pytest.fixture
 def db_path(tmp_path, data, cfg, monkeypatch):
     monkeypatch.setattr(pipeline, "load_config", lambda: cfg)
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
     monkeypatch.delenv("SLACK_WEBHOOK_URL", raising=False)
     path = tmp_path / "t.duckdb"
     with Database(path) as db:

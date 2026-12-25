@@ -30,7 +30,11 @@ Text features, the combined customer vector, weekly clustering, and matching so 
 | Customers who keep their segment in quiet weeks | 81% ± 1 |
 | The same without matching and warm start | 20% ± 9 |
 
-**Text did not help,** with either method. Alerts were not better with the multilingual model either (71% ± 30 precision and 52% ± 21 recall, against 82% ± 14 and 55% ± 14), though the settings were tuned for TF-IDF. Rating alone, without the other text columns, made it worse (0.123), because two columns then carry the whole text weight.
+**Text did not help,** with either method. Alerts were not better with the multilingual model either (F1 0.67 against 0.71 on the same datasets), though the settings were tuned for TF-IDF. Rating alone, without the other text columns, made it worse (0.123), because two columns then carry the whole text weight.
+
+## What the segments add to the alerts
+
+They do not help to find problems: with everyone in one group, F1 is 0.59 against 0.58. They do show whom a problem affects. The segments named in an alert hold 31% of customers but 59% of the affected ones.
 
 ## Result on real orders
 

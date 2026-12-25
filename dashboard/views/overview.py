@@ -16,6 +16,12 @@ total, prev = int(now["customers"].sum()), int(before["customers"].sum())
 a.metric("Active customers", f"{total:,}", f"{total - prev:+,} vs last week" if prev else None)
 b.metric("Segments", len(now))
 c.metric("Open alerts", len(opened))
+to_review = dec[(dec["week"] == week) & (dec["action"] == "review")]
+if len(to_review):
+    st.info(
+        f"{len(to_review)} change(s) this week went to the review list, because this is the first "
+        "festival of its kind in the data. See the Drift monitor."
+    )
 for r in opened.to_dict("records"):
     source = dec[
         (dec["metric"] == r["metric"]) & (dec["direction"] == r["direction"])

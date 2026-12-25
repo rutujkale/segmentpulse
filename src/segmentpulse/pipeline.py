@@ -20,8 +20,8 @@ from .features.snapshot import Store
 from .features.text import themes
 from .segment.tracker import SegmentTracker
 from .storage.db import WEEKLY_TABLES, Database
-from .summarize.client import Summariser, anthropic_call
-from .summarize.prompt import build_input, segment_name
+from .summarize.client import Summariser, llm_call
+from .summarize.prompt import build_input, segment_name, split_festivals
 
 DB_PATH = PROCESSED / "segmentpulse.duckdb"
 STATE_PATH = PROCESSED / "state.pkl"
@@ -121,8 +121,13 @@ class Pipeline:
             s = p["segment_id"]
             changes = [r for r in by_seg[s] if r["label"] == worst[s] != "stable"]
             changes.sort(key=lambda r: -(r["psi"] or 0))
-            festival = next((r["festival"] for r in changes if r["festival"]), None)
-            data = build_input(s, p["name"], week, p, changes, worst[s], festival, found.get(s, {}))
+            near = next((r for r in changes if r["festival"]), None)
+            festivals = (
+                split_festivals(near["festival"], near["festival_running"]) if near else ([], [])
+            )
+            data = build_input(
+                s, p["name"], week, p, changes, worst[s], festivals, found.get(s, {})
+            )
             out = self.summariser(data, use_model=live)
             summaries.append(
                 {
@@ -194,7 +199,7 @@ class Pipeline:
 def _typed(name: str, df: pd.DataFrame) -> pd.DataFrame:
     """Stable column types, so a week of nulls does not change a table's schema."""
     text = {
-        "drift_log": ["segment_id", "metric", "label", "festival"],
+        "drift_log": ["segment_id", "metric", "label", "festival", "festival_running"],
         "decisions": ["message", "slack_status"],
     }
     number = {
@@ -223,7 +228,7 @@ def run(first: int | None = None, last: int | None = None, db_path=DB_PATH, stat
         if "orders" not in db.tables():
             raise SystemExit("No data found. Run the data step first (make data).")
         store = Store(db.read("customers"), db.read("orders"), db.read("reviews"))
-        ask = ask or anthropic_call(cfg["summaries"]["model"])
+        ask = ask or llm_call(cfg["summaries"]["model"], cfg["summaries"]["base_url"])
         summ = Summariser(cfg["summaries"]["model"], db_path.parent / "summary_cache", ask)
         resume = first is not None and state_path.exists()
         if resume:

@@ -1,0 +1,333 @@
+{
+  "seeds": [
+    401,
+    430
+  ],
+  "tuning": {
+    "dev_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112
+    ],
+    "ours": {
+      "drift.psi_alert": 0.08,
+      "drift.size_change_alert": 0.5,
+      "drift.noise_multiplier": 2.0,
+      "drift.seasonal_tolerance": 1.5,
+      "drift.returning_ratio": 0.8,
+      "drift.festival_logic": true,
+      "drift.aftermath_rule": true
+    },
+    "no_festival_logic": {
+      "drift.psi_alert": 0.15,
+      "drift.size_change_alert": 0.5,
+      "drift.noise_multiplier": 2.0,
+      "drift.returning_ratio": 0.8,
+      "drift.festival_logic": false
+    },
+    "mute": {
+      "drift.psi_alert": 0.15,
+      "drift.size_change_alert": 0.5,
+      "drift.noise_multiplier": 2.0,
+      "drift.returning_ratio": 0.8,
+      "drift.festival_logic": "mute",
+      "drift.mute_echo_weeks": 0
+    }
+  },
+  "detectors": {
+    "ours": {
+      "precision_mean": 0.6405952380952383,
+      "precision_sd": 0.23636233432441925,
+      "recall_mean": 0.5436507936507936,
+      "recall_sd": 0.16317996472846977,
+      "f1_mean": 0.5746880395941536,
+      "pooled_f1": 0.5694497883801461,
+      "year2_precision": 0.6047904191616766,
+      "year2_recall": 0.6573426573426573,
+      "year2_events": 143.0,
+      "events": 203.0,
+      "caught": 111.0,
+      "alerts": 202.0,
+      "false_alerts": 82.0,
+      "blind_misses": 33.0,
+      "reviews": 289.0,
+      "true_reviews": 44.0,
+      "reviews_per_year": 5.504761904761905,
+      "surfaced": 143.0,
+      "surfaced_recall": 0.7044334975369458,
+      "false_per_year": 1.561904761904762,
+      "delay_mean": 0.8918918918918919,
+      "delay_sd": 0.852673076682983,
+      "quiet_alert_rate": 0.03211009174311927,
+      "quiet_weeks": 218.0,
+      "seasonal_correct": 0.8470149253731343,
+      "unexpected_correct": 0.8392351274787535,
+      "label_accuracy": 0.8425925925925926,
+      "balanced_label_accuracy": 0.8431250264259439,
+      "always_unexpected_accuracy": 0.5684380032206119,
+      "labelled_rows": 2484.0,
+      "seasonal_rows": 1072.0,
+      "unexpected_rows": 1412.0,
+      "unverified_rows": 1468.0,
+      "intervals": {
+        "precision": {
+          "value": 0.594059405940594,
+          "low": 0.5172330501415959,
+          "high": 0.6797808988764044
+        },
+        "recall": {
+          "value": 0.5467980295566502,
+          "low": 0.49019607843137253,
+          "high": 0.6029411764705882
+        },
+        "f1": {
+          "value": 0.5694497883801461,
+          "low": 0.5091515723424458,
+          "high": 0.6316896743103926
+        },
+        "false_per_year": {
+          "value": 1.561904761904762,
+          "low": 1.1238095238095238,
+          "high": 2.019047619047619
+        }
+      }
+    },
+    "nofest": {
+      "precision_mean": 0.488499185999186,
+      "precision_sd": 0.16656856958550056,
+      "recall_mean": 0.6055555555555555,
+      "recall_sd": 0.18941446017959762,
+      "f1_mean": 0.5359483595670137,
+      "pooled_f1": 0.5304467828186993,
+      "year2_precision": 0.5304878048780488,
+      "year2_recall": 0.6013986013986014,
+      "year2_events": 143.0,
+      "events": 203.0,
+      "caught": 123.0,
+      "alerts": 265.0,
+      "false_alerts": 140.0,
+      "blind_misses": 0.0,
+      "reviews": 0.0,
+      "true_reviews": 0.0,
+      "reviews_per_year": 0.0,
+      "surfaced": 123.0,
+      "surfaced_recall": 0.6059113300492611,
+      "false_per_year": 2.6666666666666665,
+      "delay_mean": 0.943089430894309,
+      "delay_sd": 0.7891624973899025,
+      "quiet_alert_rate": 0.022935779816513763,
+      "quiet_weeks": 218.0,
+      "seasonal_correct": 0.3021276595744681,
+      "unexpected_correct": 0.9595818815331011,
+      "label_accuracy": 0.6993684210526315,
+      "balanced_label_accuracy": 0.6308547705537846,
+      "always_unexpected_accuracy": 0.6042105263157894,
+      "labelled_rows": 2375.0,
+      "seasonal_rows": 940.0,
+      "unexpected_rows": 1435.0,
+      "unverified_rows": 0.0,
+      "intervals": {
+        "precision": {
+          "value": 0.4716981132075472,
+          "low": 0.4130416233862591,
+          "high": 0.5328185328185329
+        },
+        "recall": {
+          "value": 0.6059113300492611,
+          "low": 0.5410566400473232,
+          "high": 0.6716417910447762
+        },
+        "f1": {
+          "value": 0.5304467828186993,
+          "low": 0.4707218884906632,
+          "high": 0.592404586637004
+        },
+        "false_per_year": {
+          "value": 2.6666666666666665,
+          "low": 2.2476190476190476,
+          "high": 3.123809523809524
+        }
+      }
+    },
+    "mute": {
+      "precision_mean": 0.7861904761904762,
+      "precision_sd": 0.2594860700780442,
+      "recall_mean": 0.34365079365079365,
+      "recall_sd": 0.14253978615736618,
+      "f1_mean": 0.4593568915120639,
+      "pooled_f1": 0.4645323289391087,
+      "year2_precision": 0.7297297297297297,
+      "year2_recall": 0.35664335664335667,
+      "year2_events": 143.0,
+      "events": 203.0,
+      "caught": 70.0,
+      "alerts": 104.0,
+      "false_alerts": 30.0,
+      "blind_misses": 0.0,
+      "reviews": 0.0,
+      "true_reviews": 0.0,
+      "reviews_per_year": 0.0,
+      "surfaced": 70.0,
+      "surfaced_recall": 0.3448275862068966,
+      "false_per_year": 0.5714285714285714,
+      "delay_mean": 1.2571428571428571,
+      "delay_sd": 1.0913388145591019,
+      "quiet_alert_rate": 0.01834862385321101,
+      "quiet_weeks": 218.0,
+      "seasonal_correct": 0.9619450317124736,
+      "unexpected_correct": 0.46016869728209936,
+      "label_accuracy": 0.6959761549925484,
+      "balanced_label_accuracy": 0.7110568644972864,
+      "always_unexpected_accuracy": 0.5300546448087432,
+      "labelled_rows": 2013.0,
+      "seasonal_rows": 946.0,
+      "unexpected_rows": 1067.0,
+      "unverified_rows": 0.0,
+      "intervals": {
+        "precision": {
+          "value": 0.7115384615384616,
+          "low": 0.5982886904761905,
+          "high": 0.8350515463917526
+        },
+        "recall": {
+          "value": 0.3448275862068966,
+          "low": 0.2955665024630542,
+          "high": 0.3951219512195122
+        },
+        "f1": {
+          "value": 0.4645323289391087,
+          "low": 0.40530983709659524,
+          "high": 0.5261091950894252
+        },
+        "false_per_year": {
+          "value": 0.5714285714285714,
+          "low": 0.2857142857142857,
+          "high": 0.8952380952380953
+        }
+      }
+    },
+    "textbook": {
+      "precision_mean": 0.386880341880342,
+      "precision_sd": 0.13882167439004942,
+      "recall_mean": 0.48174603174603176,
+      "recall_sd": 0.1840758993362494,
+      "f1_mean": 0.4248543951003688,
+      "pooled_f1": 0.43012048192771085,
+      "year2_precision": 0.43023255813953487,
+      "year2_recall": 0.48951048951048953,
+      "year2_events": 143.0,
+      "events": 203.0,
+      "caught": 98.0,
+      "alerts": 263.0,
+      "false_alerts": 161.0,
+      "blind_misses": 0.0,
+      "reviews": 0.0,
+      "true_reviews": 0.0,
+      "reviews_per_year": 0.0,
+      "surfaced": 98.0,
+      "surfaced_recall": 0.4827586206896552,
+      "false_per_year": 3.066666666666667,
+      "delay_mean": 1.316326530612245,
+      "delay_sd": 1.2255522601494198,
+      "quiet_alert_rate": 0.05045871559633028,
+      "quiet_weeks": 218.0,
+      "seasonal_correct": 0.0,
+      "unexpected_correct": 1.0,
+      "label_accuracy": 0.5834829443447038,
+      "balanced_label_accuracy": 0.5,
+      "always_unexpected_accuracy": 0.5834829443447038,
+      "labelled_rows": 1671.0,
+      "seasonal_rows": 696.0,
+      "unexpected_rows": 975.0,
+      "unverified_rows": 0.0,
+      "intervals": {
+        "precision": {
+          "value": 0.38783269961977185,
+          "low": 0.3430634312601798,
+          "high": 0.43346273498364746
+        },
+        "recall": {
+          "value": 0.4827586206896552,
+          "low": 0.41826026119402987,
+          "high": 0.5467980295566502
+        },
+        "f1": {
+          "value": 0.43012048192771085,
+          "low": 0.37804897130562026,
+          "high": 0.4807141763574683
+        },
+        "false_per_year": {
+          "value": 3.066666666666667,
+          "low": 2.742857142857143,
+          "high": 3.3904761904761904
+        }
+      }
+    },
+    "round2_detector": {
+      "precision_mean": 0.6666269841269841,
+      "precision_sd": 0.2052207034273814,
+      "recall_mean": 0.4761904761904761,
+      "recall_sd": 0.15569065768319945,
+      "f1_mean": 0.546494418952046,
+      "pooled_f1": 0.5491785079928951,
+      "year2_precision": 0.6458333333333334,
+      "year2_recall": 0.6223776223776224,
+      "year2_events": 143.0,
+      "events": 203.0,
+      "caught": 97.0,
+      "alerts": 158.0,
+      "false_alerts": 56.0,
+      "blind_misses": 53.0,
+      "reviews": 387.0,
+      "true_reviews": 77.0,
+      "reviews_per_year": 7.371428571428571,
+      "surfaced": 149.0,
+      "surfaced_recall": 0.7339901477832512,
+      "false_per_year": 1.0666666666666667,
+      "delay_mean": 0.9587628865979382,
+      "delay_sd": 0.9185098394794328,
+      "quiet_alert_rate": 0.0,
+      "quiet_weeks": 218.0,
+      "seasonal_correct": 0.9192928516525749,
+      "unexpected_correct": 0.7862232779097387,
+      "label_accuracy": 0.8537441497659907,
+      "balanced_label_accuracy": 0.8527580647811568,
+      "always_unexpected_accuracy": 0.4925897035881435,
+      "labelled_rows": 2564.0,
+      "seasonal_rows": 1301.0,
+      "unexpected_rows": 1263.0,
+      "unverified_rows": 2075.0,
+      "intervals": {
+        "precision": {
+          "value": 0.6455696202531646,
+          "low": 0.577639751552795,
+          "high": 0.7197515923566877
+        },
+        "recall": {
+          "value": 0.47783251231527096,
+          "low": 0.424984756097561,
+          "high": 0.5317073170731708
+        },
+        "f1": {
+          "value": 0.5491785079928951,
+          "low": 0.4946969381563106,
+          "high": 0.6051695631685964
+        },
+        "false_per_year": {
+          "value": 1.0666666666666667,
+          "low": 0.8,
+          "high": 1.3523809523809525
+        }
+      }
+    }
+  }
+}

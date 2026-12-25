@@ -1,0 +1,115 @@
+{
+  "tuned": {
+    "drift.psi_alert": 0.01,
+    "drift.size_change_alert": 0.1,
+    "drift.noise_multiplier": 2.0,
+    "drift.returning_ratio": 1.0
+  },
+  "one_group": {
+    "precision_mean": 0.636880711880712,
+    "precision_sd": 0.17936890963427957,
+    "recall_mean": 0.5611111111111112,
+    "recall_sd": 0.16325182555705242,
+    "f1_mean": 0.5846956309490591,
+    "pooled_f1": 0.5903458479748475,
+    "year2_precision": 0.70625,
+    "year2_recall": 0.6433566433566433,
+    "year2_events": 143.0,
+    "events": 203.0,
+    "caught": 114.0,
+    "alerts": 225.0,
+    "false_alerts": 85.0,
+    "blind_misses": 34.0,
+    "reviews": 361.0,
+    "true_reviews": 59.0,
+    "reviews_per_year": 6.876190476190477,
+    "surfaced": 146.0,
+    "surfaced_recall": 0.7192118226600985,
+    "false_per_year": 1.619047619047619,
+    "delay_mean": 1.0087719298245614,
+    "delay_sd": 1.0800878297221108,
+    "quiet_alert_rate": 0.05668016194331984,
+    "quiet_weeks": 247.0,
+    "seasonal_correct": 0.845719661335842,
+    "unexpected_correct": 0.7081604426002767,
+    "label_accuracy": 0.79003359462486,
+    "balanced_label_accuracy": 0.7769400519680594,
+    "always_unexpected_accuracy": 0.4048152295632699,
+    "labelled_rows": 1786.0,
+    "seasonal_rows": 1063.0,
+    "unexpected_rows": 723.0,
+    "unverified_rows": 1160.0
+  },
+  "intervals": {
+    "precision": {
+      "value": 0.6222222222222222,
+      "low": 0.5550660792951542,
+      "high": 0.6915898143192392
+    },
+    "recall": {
+      "value": 0.5615763546798029,
+      "low": 0.5049019607843137,
+      "high": 0.6176470588235294
+    },
+    "f1": {
+      "value": 0.5903458479748475,
+      "low": 0.5386883570271093,
+      "high": 0.6457194116734492
+    },
+    "false_per_year": {
+      "value": 1.619047619047619,
+      "low": 1.2571428571428571,
+      "high": 2.038095238095238
+    }
+  },
+  "difference": {
+    "precision": {
+      "value": 0.017562724014336895,
+      "low": -0.11821576273189176,
+      "high": 0.15635497204893142
+    },
+    "recall": {
+      "value": -0.029556650246305383,
+      "low": -0.08630051737602491,
+      "high": 0.024752475247524774
+    },
+    "f1": {
+      "value": -0.009398848313868835,
+      "low": -0.09126152260228175,
+      "high": 0.06668567902660642
+    },
+    "false_per_year": {
+      "value": -0.34285714285714297,
+      "low": -1.0476190476190477,
+      "high": 0.49523809523809526
+    }
+  },
+  "direction": {
+    "alerts": 70,
+    "share_of_customers_named": 0.3076434692805449,
+    "share_of_affected_named": 0.5938244775653033,
+    "affected_in_named": 0.6583692347981055,
+    "affected_overall": 0.3255280644563033,
+    "better_than_chance": 66,
+    "by_group": {
+      "metro_loyalists": {
+        "share_of_customers_named": 0.311,
+        "share_of_affected_named": 0.629,
+        "affected_in_named": 0.694,
+        "affected_overall": 0.327
+      },
+      "new_explorers": {
+        "share_of_customers_named": 0.095,
+        "share_of_affected_named": 0.124,
+        "affected_in_named": 0.079,
+        "affected_overall": 0.06
+      },
+      "tier2_value_seekers": {
+        "share_of_customers_named": 0.311,
+        "share_of_affected_named": 0.547,
+        "affected_in_named": 0.617,
+        "affected_overall": 0.333
+      }
+    }
+  }
+}

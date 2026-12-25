@@ -1,0 +1,103 @@
+{
+  "weeks": 92,
+  "runs": 100,
+  "detectors": {
+    "SegmentPulse": {
+      "untouched_alerts": 1,
+      "untouched_alerts_in_season": 0,
+      "untouched_reviews": 3,
+      "caught": 42,
+      "surfaced": 47
+    },
+    "No calendar": {
+      "untouched_alerts": 2,
+      "untouched_alerts_in_season": 1,
+      "untouched_reviews": 0,
+      "caught": 45,
+      "surfaced": 45
+    },
+    "Mute in season": {
+      "untouched_alerts": 1,
+      "untouched_alerts_in_season": 0,
+      "untouched_reviews": 0,
+      "caught": 41,
+      "surfaced": 41
+    }
+  },
+  "caught_by_change": [
+    {
+      "detector": "Mute in season",
+      "change": "basket_down",
+      "sum": 30,
+      "size": 61
+    },
+    {
+      "detector": "Mute in season",
+      "change": "orders_down",
+      "sum": 11,
+      "size": 39
+    },
+    {
+      "detector": "No calendar",
+      "change": "basket_down",
+      "sum": 36,
+      "size": 61
+    },
+    {
+      "detector": "No calendar",
+      "change": "orders_down",
+      "sum": 9,
+      "size": 39
+    },
+    {
+      "detector": "SegmentPulse",
+      "change": "basket_down",
+      "sum": 32,
+      "size": 61
+    },
+    {
+      "detector": "SegmentPulse",
+      "change": "orders_down",
+      "sum": 10,
+      "size": 39
+    }
+  ],
+  "caught_by_group": [
+    {
+      "detector": "Mute in season",
+      "group": "all",
+      "sum": 27,
+      "size": 57
+    },
+    {
+      "detector": "Mute in season",
+      "group": "regulars",
+      "sum": 14,
+      "size": 43
+    },
+    {
+      "detector": "No calendar",
+      "group": "all",
+      "sum": 27,
+      "size": 57
+    },
+    {
+      "detector": "No calendar",
+      "group": "regulars",
+      "sum": 18,
+      "size": 43
+    },
+    {
+      "detector": "SegmentPulse",
+      "group": "all",
+      "sum": 27,
+      "size": 57
+    },
+    {
+      "detector": "SegmentPulse",
+      "group": "regulars",
+      "sum": 15,
+      "size": 43
+    }
+  ]
+}

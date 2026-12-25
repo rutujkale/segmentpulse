@@ -126,3 +126,46 @@ def test_festivals_are_matched_from_their_end_too():
     windows = [Window("wedding", 18, 19, 24), Window("wedding", 68, 69, 77)]
     history = {(26, "SEG-001", "order_value"): -0.30}
     assert _classify(79, -0.35, history, windows) == "seasonal"
+
+
+def test_a_change_that_undoes_the_last_one_is_a_recovery():
+    """Too early for a usual level, so only the level before the last change can tell."""
+    cfg = copy.deepcopy(load_config())
+    det, rows = DriftDetector(cfg, []), []
+    for w, c in enumerate([0.4] * 7 + [0.65] * 4 + [0.4] * 3):
+        det.flagged.clear()
+        rows += det.step(_record(w, c))
+    down = [r for r in rows if r["metric"] == "cod_share" and r["changed"] and r["after"] < 0.6]
+    down = [r for r in down if r["after"] < r["before"]]
+    assert down and all(r["label"] == "returning" for r in down)
+
+
+def test_a_change_past_the_old_level_is_still_a_problem():
+    cods = [0.5] * 12 + [0.7] * 4 + [0.2] * 3
+    alerts = [d for d in _run(cods, recovery_weeks=0) if d["action"] == "alert"]
+    assert [d["direction"] for d in alerts] == ["up", "down"]
+
+
+FIRST_FESTIVAL = [Window("diwali", 12, 13, 14)]
+
+
+def test_first_festival_goes_to_the_review_list_once_and_never_alerts():
+    decisions = _run([0.4] * 12 + [0.65] * 3 + [0.4] * 6, FIRST_FESTIVAL)
+    assert not [d for d in decisions if d["action"] == "alert"]
+    up = [d for d in decisions if d["action"] == "review" and d["direction"] == "up"]
+    assert len(up) == 1 and 12 <= up[0]["week"] <= 13
+
+
+def test_a_festival_that_is_over_does_not_excuse_a_new_problem():
+    """Three weeks after the festival, a move away from the usual level is an alert."""
+    cods = [0.4] * 17 + [0.65] * 3
+    alerts = [d for d in _run(cods, FIRST_FESTIVAL) if d["action"] == "alert"]
+    assert [d["direction"] for d in alerts] == ["up"]
+    assert not [
+        d for d in _run(cods, FIRST_FESTIVAL, aftermath_rule=False) if d["action"] == "alert"
+    ]
+
+
+def test_muting_hides_a_problem_during_a_festival():
+    cods = [0.4] * 12 + [0.65] * 3
+    assert _run(cods, FIRST_FESTIVAL, festival_logic="mute") == []

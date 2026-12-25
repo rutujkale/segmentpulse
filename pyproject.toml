@@ -22,7 +22,6 @@ dependencies = [
 
 [project.optional-dependencies]
 text = ["sentence-transformers>=3"]
-llm = ["anthropic>=1.0", "pydantic>=2"]
 dev = ["pytest>=8", "ruff>=0.6", "matplotlib>=3.8", "openpyxl>=3.1", "nbformat", "nbclient", "ipykernel"]
 
 [tool.setuptools.packages.find]

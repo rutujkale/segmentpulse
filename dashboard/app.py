@@ -4,14 +4,17 @@ import streamlit as st
 from shared import CFG, pick_week, source
 
 st.set_page_config(page_title="SegmentPulse", page_icon="📊", layout="wide")
+# The folder is not called "pages": Streamlit would then load a page on its own, without this
+# file, when a link to it is the first thing opened after a start.
 page = st.navigation(
     [
-        st.Page("pages/overview.py", title="Overview", default=True),
-        st.Page("pages/segment_detail.py", title="Segment detail"),
-        st.Page("pages/timeline.py", title="Timeline"),
-        st.Page("pages/migration.py", title="Migration"),
-        st.Page("pages/drift_monitor.py", title="Drift monitor"),
-        st.Page("pages/evaluation.py", title="Evaluation"),
+        st.Page("views/start.py", title="Start here", default=True),
+        st.Page("views/overview.py", title="Overview"),
+        st.Page("views/segment_detail.py", title="Segment detail"),
+        st.Page("views/timeline.py", title="Timeline"),
+        st.Page("views/migration.py", title="Migration"),
+        st.Page("views/drift_monitor.py", title="Drift monitor"),
+        st.Page("views/evaluation.py", title="Evaluation"),
     ]
 )
 pick_week()

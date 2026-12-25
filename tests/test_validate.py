@@ -17,7 +17,7 @@ CHANGES = [{"metric": "cod_share", "before": 0.41, "after": 0.58, "psi": 0.12}]
 @pytest.fixture
 def source():
     return build_input(
-        "SEG-004", "Deal seekers", 73, PROFILE, CHANGES, "unexpected", None, {"delivery": 3}
+        "SEG-004", "Deal seekers", 73, PROFILE, CHANGES, "unexpected", ([], []), {"delivery": 3}
     )
 
 
@@ -60,7 +60,7 @@ def test_missing_field_and_wrong_type_fail(source):
 
 def test_template_always_passes_its_own_check(source):
     assert validate(template(source), source) == []
-    quiet = build_input("SEG-004", "Deal seekers", 73, PROFILE, [], "stable", None, {})
+    quiet = build_input("SEG-004", "Deal seekers", 73, PROFILE, [], "stable", ([], []), {})
     assert validate(template(quiet), quiet) == []
 
 
@@ -90,7 +90,7 @@ def test_two_failures_fall_back_to_template(source, tmp_path):
 
 def test_no_customer_ids_or_review_text_in_the_prompt(source):
     assert set(copy.deepcopy(source)) == {
-        "segment_id", "name", "week", "drift_label", "festival_window", "profile_last_8_weeks",
+        "segment_id", "name", "week", "drift_label", "festivals_running", "festivals_ended_recently", "profile_last_8_weeks",
         "changes_vs_trailing_baseline", "complaint_themes",
     }  # fmt: skip
     assert "customer_id" not in user_message(source)

@@ -14,18 +14,29 @@
     112
   ],
   "ours": {
-    "drift.psi_alert": 0.05,
+    "drift.psi_alert": 0.08,
     "drift.size_change_alert": 0.5,
-    "drift.noise_multiplier": 3.0,
+    "drift.noise_multiplier": 2.0,
     "drift.seasonal_tolerance": 1.5,
-    "drift.returning_ratio": 0.8,
+    "drift.returning_ratio": 1.0,
+    "drift.reversal_weeks": 8,
     "drift.festival_logic": true
   },
   "no_festival_logic": {
     "drift.psi_alert": 0.15,
     "drift.size_change_alert": 0.5,
     "drift.noise_multiplier": 2.0,
-    "drift.returning_ratio": 0.8,
+    "drift.returning_ratio": 1.0,
+    "drift.reversal_weeks": 0,
     "drift.festival_logic": false
+  },
+  "mute": {
+    "drift.psi_alert": 0.1,
+    "drift.size_change_alert": 0.5,
+    "drift.noise_multiplier": 2.0,
+    "drift.returning_ratio": 1.0,
+    "drift.reversal_weeks": 0,
+    "drift.festival_logic": "mute",
+    "drift.mute_echo_weeks": 0
   }
 }

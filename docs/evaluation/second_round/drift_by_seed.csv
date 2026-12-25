@@ -1,0 +1,31 @@
+detector,seed,year2_events,year2_caught,year2_alerts,year2_true_alerts,events,caught,alerts,true_alerts,false_alerts,blind_misses,quiet_weeks,quiet_alerts,weeks,unexpected_ok,unexpected_n,seasonal_ok,seasonal_n,unverified
+SegmentPulse,301,4,3,4,4,6,3,5,4,1,2,4,0,91,40,51,18,18,76
+SegmentPulse,302,5,4,6,4,7,4,6,4,2,2,5,0,91,81,99,13,18,65
+SegmentPulse,303,5,3,3,3,7,3,3,3,0,3,10,0,91,25,39,43,43,79
+SegmentPulse,304,5,3,3,3,7,4,4,4,0,1,4,0,91,51,56,60,60,64
+SegmentPulse,305,5,2,4,3,7,2,4,3,1,2,1,0,91,41,46,47,49,72
+SegmentPulse,306,5,2,3,2,7,3,4,3,1,1,7,0,91,34,42,42,46,63
+SegmentPulse,307,4,3,3,3,6,4,4,4,0,1,10,0,91,28,30,30,30,113
+SegmentPulse,308,5,5,6,5,7,5,8,5,3,1,0,0,91,39,42,48,49,87
+SegmentPulse,309,5,4,5,4,7,4,5,4,1,1,9,0,91,76,76,46,47,59
+SegmentPulse,310,5,5,6,5,7,5,6,5,1,2,7,0,91,57,69,43,44,104
+No festival logic (same tuning effort),301,4,3,3,3,6,4,5,4,1,0,4,0,91,95,97,5,11,0
+No festival logic (same tuning effort),302,5,5,8,5,7,6,10,6,4,0,5,0,91,118,122,6,13,0
+No festival logic (same tuning effort),303,5,4,6,4,7,6,11,6,5,0,10,0,91,57,57,7,24,0
+No festival logic (same tuning effort),304,5,3,5,3,7,5,9,5,4,0,4,0,91,69,69,8,37,0
+No festival logic (same tuning effort),305,5,3,6,3,7,4,9,4,5,0,1,0,91,43,43,9,44,0
+No festival logic (same tuning effort),306,5,1,5,1,7,2,8,2,6,0,7,0,91,35,37,8,29,0
+No festival logic (same tuning effort),307,4,3,4,3,6,5,8,5,3,0,10,1,91,52,52,7,33,0
+No festival logic (same tuning effort),308,5,4,5,4,7,5,8,5,3,0,0,0,91,62,66,6,24,0
+No festival logic (same tuning effort),309,5,5,7,5,7,5,8,5,3,0,9,0,91,85,85,7,23,0
+No festival logic (same tuning effort),310,5,4,6,4,7,6,11,6,5,0,7,0,91,61,61,6,35,0
+"Textbook PSI 0.25, no festival logic",301,4,3,4,3,6,4,5,4,1,0,4,0,91,78,78,0,10,0
+"Textbook PSI 0.25, no festival logic",302,5,4,7,5,7,5,8,6,2,0,5,0,91,113,113,0,8,0
+"Textbook PSI 0.25, no festival logic",303,5,4,7,4,7,6,10,6,4,0,10,0,91,42,42,0,26,0
+"Textbook PSI 0.25, no festival logic",304,5,2,7,2,7,3,9,3,6,0,4,0,91,50,50,0,38,0
+"Textbook PSI 0.25, no festival logic",305,5,2,6,2,7,2,9,2,7,0,1,1,91,39,39,0,22,0
+"Textbook PSI 0.25, no festival logic",306,5,1,5,1,7,2,7,2,5,0,7,0,91,38,38,0,32,0
+"Textbook PSI 0.25, no festival logic",307,4,1,3,1,6,3,7,3,4,0,10,1,91,47,47,0,17,0
+"Textbook PSI 0.25, no festival logic",308,5,4,8,4,7,4,9,4,5,0,0,0,91,47,47,0,22,0
+"Textbook PSI 0.25, no festival logic",309,5,4,8,4,7,4,9,4,5,0,9,0,91,68,68,0,30,0
+"Textbook PSI 0.25, no festival logic",310,5,3,7,3,7,3,10,3,7,0,7,0,91,43,43,0,25,0

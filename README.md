@@ -1,139 +1,87 @@
 # SegmentPulse
 
-**Segments customers every week, follows each segment over time, and alerts the team only when a change is not explained by the festival calendar.**
+**Tracks customer segments week by week and alerts only when a change is not explained by the festival calendar.**
 
-> **All data in this project is synthetic.** Customers, orders, reviews and problems are simulated for an imaginary Indian D2C brand. The results show how well the method recovers known, planted changes. They do not show how it would perform on a real business.
+In Indian e-commerce, Diwali, the wedding season and the IPL move every metric. A drift monitor that reacts to all of them is soon ignored. SegmentPulse compares each change with the same festival a year earlier and alerts only on the rest.
 
-![Dashboard tour](docs/images/dashboard.gif)
+![Two years of alerts in the demo dataset, and the test results](docs/images/result.png)
 
-## Why
-
-In Indian e-commerce, Diwali, the IPL and the wedding season change what people buy and how they pay. A simple drift monitor raises an alarm at every festival, and people stop reading it. SegmentPulse compares each change with the same festival a year earlier and alerts only on the rest.
+> **The customers, orders and planted problems are simulated,** for an imaginary Indian D2C brand. The results show how well the method finds known problems, not how it would perform for a real business. One test uses real orders and is marked as such.
 
 ## Results
 
-Measured on 10 held-out simulated datasets (seeds 301 to 310), each with 10,000 customers, 104 weeks and its own planted problems. Settings were tuned on 12 other datasets. Values are mean ± standard deviation over datasets.
+Tested on 30 unseen simulated datasets (10,000 customers and two years each, 203 planted problems in all). Every tuned detector got the same settings search on 12 other datasets. Brackets are 95% intervals.
 
-| Alerts | Precision | Recall | False alerts per year |
-|---|---|---|---|
-| **SegmentPulse** | **82% ± 14** | 55% ± 14 | **0.6** |
-| Same detector without festival logic, tuned the same way | 56% ± 14 | 71% ± 18 | 2.2 |
-| Fixed threshold (PSI 0.25), no festival logic | 46% ± 20 | 53% ± 18 | 2.6 |
+| | False alerts per year | Problems alerted | Precision | F1 |
+|---|---|---|---|---|
+| **SegmentPulse** | 1.3 (0.7 to 1.9) | 53% (48 to 58) | 64% (54 to 76) | 0.58 |
+| Same detector, no segments (everyone in one group) | 1.6 (1.3 to 2.0) | 56% (50 to 62) | 62% (56 to 69) | 0.59 |
+| Same detector, no calendar | 3.1 (2.6 to 3.8) | 62% (56 to 68) | 44% (39 to 50) | 0.52 |
+| Same detector, muted during festivals | 1.2 (0.6 to 1.9) | 38% (33 to 44) | 59% (47 to 75) | 0.47 |
+| Textbook PSI 0.25, no calendar | 3.4 (3.0 to 3.8) | 54% (48 to 61) | 39% (35 to 44) | 0.45 |
 
-| Segments | ARI against the true groups |
-|---|---|
-| **SegmentPulse** | **0.204 ± 0.005** |
-| RFM k-means | 0.077 ± 0.006 |
-| Supervised model that is given the true groups (rough ceiling) | 0.444 ± 0.007 |
+- **59% fewer false alerts** than the same detector without the calendar, at the cost of 9 points of recall. Simply muting alerts during festivals is just as quiet but misses far more.
+- **The segments do not find more problems.** With everyone in one group, F1 is 0.59 against 0.58, a difference within chance. What they add is direction: the segments named in an alert hold 31% of customers but 59% of the affected ones, so a team knows whom to look at.
+- **After a year of history, the calendar is ahead on both:** in year 2, precision is 67% against 50% and recall 63% against 60%.
+- **The first year is the weak spot.** A first Diwali has nothing to be compared with, so those changes go to a review list (about six entries a year, 15% of them real problems). With that list, 70% of problems reach a person.
+- **On real orders** ([Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), 36,975 orders), with unchanged settings, it raised one alert in 92 weeks and caught 42 of 100 problems planted in the data. The calendar made little difference there.
+- **Review text did not improve the segments,** with TF-IDF or with a multilingual embedding model. I kept the simpler one.
 
-What these numbers say, including the unflattering parts:
+An earlier version of this page reported 82% precision and 0.6 false alerts per year. That came from 10 datasets and was a lucky draw: on 30 others, the same detector reached 65% and 1.1. All four rounds are in the [evaluation report](docs/evaluation/report.md).
 
-- **Festival logic trades recall for precision.** It cuts false alerts from 2.2 to 0.6 per year but misses more problems. 16 of the 31 misses fell in a festival window with no earlier year to compare with. In year 2, once last year's festivals are known, recall is 71% against 73% without the logic, at 84% precision against 64%.
-- **Overall F1 is only slightly better:** 0.65 against 0.62. The gain is in fewer false alerts, not in finding more problems.
-- **Review text did not improve the segments.** ARI is 0.204 without text, 0.204 with TF-IDF and 0.205 with a multilingual embedding model. Alerts were not better with the multilingual model either (71% ± 30 precision, 52% ± 21 recall, with settings tuned for TF-IDF), so the simpler TF-IDF is the default.
-- **Matching is what makes weekly tracking possible.** In quiet weeks, 81% of customers keep their segment. Without matching and warm starts, it is 20%.
-- **Tracking also holds on real orders.** On [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) (36,975 orders, 94 weeks), 86% of customers keep their segment from week to week, against 22% without matching and warm starts. That dataset has no true groups, so it says nothing about whether the segments are correct.
-- **The groups overlap a lot, on purpose.** An ARI of 0.20 means that segments are useful descriptions of behaviour, not a recovery of the simulator's groups.
+## Try it
 
-This is the second evaluation round. The first (seeds 201 to 210) gave 51% precision and 45% recall. I then changed two rules using development data only, and measured again on fresh datasets. Both rounds are in [`docs/evaluation`](docs/evaluation/report.md).
-
-## Run it
-
-Needs Python 3.11 or newer.
-
-**Windows (PowerShell)**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-.\make dashboard
-```
-
-**macOS or Linux**
+Needs Python 3.11 or newer. The dashboard opens on a stored demo dataset, so there is nothing to generate first.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+.venv\Scripts\activate            # macOS or Linux: source .venv/bin/activate
 pip install -e ".[dev]"
-make dashboard
+python -m segmentpulse dashboard
 ```
 
-The dashboard opens on a small stored demo set. To rebuild everything yourself:
+![The first page of the dashboard](docs/images/dashboard.png)
 
-| Command | What it does | Time on 4 cores |
+| `python -m segmentpulse ...` | What it does | Time on 4 cores |
 |---|---|---|
-| `make data` | Generates the synthetic dataset | seconds |
-| `make pipeline` | Runs all weeks and stores the results | 1 to 2 minutes |
-| `make evaluate` | Scores the held-out datasets | 10 to 20 minutes the first time |
-| `make dashboard` | Opens the dashboard | seconds |
-| `make test` | Runs the tests | 1 to 2 minutes |
+| `data`, then `pipeline` | Simulates the shop, then runs all weeks | 2 to 3 minutes |
+| `pipeline --to 70`, then `pipeline --week 71` | Runs one week at a time, as a weekly job would | seconds per week |
+| `evaluate` | Repeats the tests above | about an hour the first time |
+| `test` | Runs the tests | 2 to 3 minutes |
 
-On Windows, `make.bat` stands in for make: type `.\make` in PowerShell or `make` in Command Prompt. If PowerShell blocks the activate script, run `Set-ExecutionPolicy -Scope Process RemoteSigned` first. On any system, `python -m segmentpulse <command>` does the same.
-
-To run one week at a time, as a weekly job would: `python -m segmentpulse pipeline --to 70`, then `python -m segmentpulse pipeline --week 71`.
-
-**Optional.** Copy `.env.example` to `.env` and add:
-
-- `ANTHROPIC_API_KEY` (and `pip install -e ".[llm]"`) to have the latest week's summaries written by a language model. Without it, summaries come from a template.
-- `SLACK_WEBHOOK_URL` to post alerts for the latest week to Slack. Older weeks are stored but never posted.
+`make <command>` does the same. To add summaries written by a language model, or Slack alerts, copy `.env.example` to `.env` and fill in a key for any OpenAI-style API or a Slack webhook. Both are optional.
 
 ## How it works
 
 ```mermaid
-flowchart TD
-    A[Data simulator] --> B[(DuckDB)]
-    B --> C[Weekly customer snapshot, last 8 weeks]
-    C --> D[Static + numeric + text features, frozen scaling]
-    D --> F[k-means, starting from last week's centres]
-    F --> G[Match with last week's segments]
-    G --> H[Drift checks per segment]
-    I[Festival calendar] --> H
-    H --> J{Change type}
-    J -->|Stable, seasonal, returning| K[Log]
-    J -->|Unexpected| L[Slack alert]
-    G --> M[Checked summary]
-    H --> M
-    M --> N[Dashboard]
-    K --> N
+flowchart LR
+    A[Orders and reviews<br/>DuckDB] --> B[Weekly customer<br/>features]
+    B --> C[k-means from last<br/>week's centres]
+    C --> D[Match to last week's<br/>segments: stable IDs]
+    D --> E[Drift test per<br/>segment and metric]
+    F[Festival calendar] --> E
+    E -->|unexplained| G[Slack alert]
+    E -->|first festival of its kind| H[Review list]
+    E -->|explained| I[Log]
+    D --> J[Summary, every<br/>number checked]
+    G & H & I & J --> K[Streamlit<br/>dashboard]
 ```
 
-![Weekly patterns](docs/images/weekly_patterns.png)
+Four decisions that mattered most ([all of them](docs/METHOD.md)):
 
-### Design decisions
+1. **Drift is measured on last week's segments.** Grouping by the current segment hides problems: customers whose COD share jumps simply move to a high-COD segment, and every segment looks unchanged.
+2. **Segments keep their identity.** Warm-started clusters are matched with the Hungarian algorithm. 81% of customers keep their segment in a quiet week, against 20% without this, and without it the detector raises 22 false alerts a year.
+3. **The threshold knows about noise.** PSI grows as segments shrink, even when nothing changed. The limit rises with a chi-squared noise estimate.
+4. **Statistics decide, the language model only writes.** It sees totals, never customers, and each number it writes is checked against the source.
 
-- **Drift is measured by last week's segment.** If customers were grouped by their current segment, k-means would hide the problem: people whose COD share jumps would move to a high-COD segment, and every segment would look unchanged.
-- **PSI has a noise limit.** With no real change, PSI still grows as segments shrink. The threshold rises with sampling noise, so small segments do not raise false alarms.
-- **Festivals are matched by weeks from the festival, not by week number.** Changes are compared from both the start and the end of the window, because weddings and the IPL last a different number of weeks each year.
-- **With no earlier year, the label is `seasonal_unverified`** and no alert is sent. This is the main cause of missed problems.
-- **A return to the usual level is not an alert.** Weeks inside an open problem are also kept out of the baseline.
-- **One problem, one alert.** The same change in several segments is grouped, and a cooldown stops repeats.
-- **Statistics detect, the language model only writes.** It sees totals, never customers. Every number it writes is checked against the source, with one retry and then the template.
-- **k-means over HDBSCAN.** On three development datasets, HDBSCAN found 2 or 3 clusters, left 18% to 72% of customers unassigned and matched the true groups less well ([figures](docs/evaluation/hdbscan_comparison.json)).
-- **No leaks.** The loader drops the true groups before the pipeline starts, and tests confirm that deleting future data changes nothing.
-
-### Festival dates
-
-The simulated period runs from 1 July 2024 to 28 June 2026, so Navratri, Diwali, the wedding season, Holi and the IPL each occur twice after the pipeline starts. The dates were looked up, with sources in [`configs/festivals.yaml`](configs/festivals.yaml).
+**Built with** Python, DuckDB, pandas, scikit-learn, SciPy, Streamlit and Plotly, with pytest and GitHub Actions on Linux and Windows.
 
 ## Limitations
 
-- The simulator and the detector were written together. Real festivals, problems and reviews are messier, so expect lower scores on real data.
-- The simulated reviews are built from short phrases, which may be why neither text method helps. Real reviews could give a different answer. To use the multilingual model, run `pip install -e ".[text]"` and set `text_backend: sentence-transformers`.
-- Language model summaries **have not been measured yet**. The number check caught 96% of numbers changed on purpose. The rest happened to match another true number.
-- Only clustering and matching were checked on real data ([`evaluation/public_data.py`](evaluation/public_data.py)). Drift alerts were not, because no public dataset has the needed fields and known problems.
-- Small groups are hard: most missed COD changes affected the small "new explorers" group.
-- The first festival of each kind cannot be judged, so problems in those weeks are missed.
-- Segment count stays fixed after the reference weeks. A completely new kind of customer would be absorbed into an existing segment.
+- The simulator and the detector were written for each other. Real festivals and problems are messier, so expect lower scores on real data.
+- The segments describe behaviour, but only loosely match the simulator's hidden customer types: ARI 0.20, against 0.08 for RFM k-means and 0.44 for a model that is given the answers.
+- Two of the 30 datasets account for a third of all false alerts.
+- Summaries written by a language model **have not been measured** with a real model. The number check caught 96% of numbers changed on purpose.
+- The number of segments is fixed after the first weeks, so a completely new kind of customer would be absorbed into an existing one.
 
-## Project layout
-
-| Folder | Contents |
-|---|---|
-| `configs/` | Settings, festival dates, planted events |
-| `src/segmentpulse/` | Simulator, features, segmentation, drift, summaries, alerts, storage |
-| `evaluation/` | Scoring, baselines, tuning |
-| `dashboard/` | Streamlit app |
-| `progress/` | One file per phase: what it covers, what is done, what is next |
-| `tests/` | Includes no-future-data tests and an end-to-end Slack test against a local server |
-
-The original plan is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+More: [method and design decisions](docs/METHOD.md) · [full evaluation](docs/evaluation/report.md) · [progress by phase](progress/README.md)

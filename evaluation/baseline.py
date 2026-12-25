@@ -22,4 +22,5 @@ TEXTBOOK = {
     "drift.psi_alert": 0.25,
     "drift.noise_multiplier": 0.0,
     "drift.returning_ratio": 0,
+    "drift.reversal_weeks": 0,
 }

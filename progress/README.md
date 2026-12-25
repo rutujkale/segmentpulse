@@ -1,6 +1,6 @@
 # Progress by phase
 
-Last updated: 24 December 2026
+Last updated: 25 December 2026
 
 | Phase | Status | Still open |
 |---|---|---|
@@ -9,4 +9,4 @@ Last updated: 24 December 2026
 | [3. Segmentation](phase-3-segmentation.md) | Done | Nothing |
 | [4. Drift](phase-4-drift.md) | Done | Nothing required |
 | [5. LLM and alerts](phase-5-llm-and-alerts.md) | Mostly done | Try with a real API key and Slack webhook |
-| [6. Ship](phase-6-ship.md) | Mostly done | Push, deploy, demo video |
+| 6. Ship | Mostly done | Online demo, demo video |

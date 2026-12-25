@@ -23,7 +23,7 @@ for e in ev[ev["kind"] == "unexpected"].itertuples():
         }
     )  # fmt: skip
 st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-st.caption("One dataset is an example, not a result. The scores below use ten held-out datasets.")
+st.caption("One dataset is an example, not a result. The scores below use 30 unseen datasets.")
 report = ROOT / "docs" / "evaluation" / "report.md"
 if report.exists():
     st.markdown(report.read_text(encoding="utf-8").replace("# Evaluation report", "", 1))

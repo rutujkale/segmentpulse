@@ -26,17 +26,21 @@ drift:
   baseline_weeks: 4
   recent_weeks: 2
   lookback_weeks: 12
-  psi_alert: 0.05             # tuned on development seeds; sampling noise sets a higher limit for small segments
-  noise_multiplier: 3.0
+  psi_alert: 0.08             # tuned on development seeds; sampling noise sets a higher limit for small segments
+  noise_multiplier: 2.0
   size_change_alert: 0.50
   seasonal_tolerance: 1.5      # up to 2.5 times last year's change still counts as seasonal
-  festival_logic: true
+  festival_logic: true         # false = off; mute = ignore every change near a festival (baseline)
+  mute_echo_weeks: 0           # used only by "mute"
+  aftermath_rule: true         # once a festival is over, it only explains a return to normal
   confirm_weeks: 1
   min_segment_size: 100
   min_observations: 100
   cooldown_weeks: 2
   recovery_weeks: 6
   usual_weeks: 26              # the usual level is the median of this many past weeks
-  returning_ratio: 0.8         # a change that closes at least 20% of the gap to it is a return to normal
+  reversal_weeks: 8            # a change that undoes another within this many weeks is a recovery
+  returning_ratio: 1.0         # a change that ends closer to it than it started is a return to normal
 summaries:
-  model: claude-opus-5-6
+  model: gpt-4o
+  base_url: https://api.openai.com/v1   # any OpenAI-compatible endpoint; LLM_BASE_URL overrides it
