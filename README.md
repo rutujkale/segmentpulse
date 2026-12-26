@@ -1,6 +1,15 @@
 # SegmentPulse
 
+[![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rutujkale/segmentpulse)
+[![GitHub stars](https://img.shields.io/github/stars/rutujkale/segmentpulse?style=social)]
+[![GitHub forks](https://img.shields.io/github/fortune/rutujkale/segmentpulse)](https://github.com/rutujkale/segmentpulse)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)]
+
+
+
 **Tracks customer segments week by week and alerts only when a change is not explained by the festival calendar.**
+
+[**Open the online demo**](https://segmentpulse.streamlit.app/) (simulated data, nothing to install)
 
 In Indian e-commerce, Diwali, the wedding season and the IPL move every metric. A drift monitor that reacts to all of them is soon ignored. SegmentPulse compares each change with the same festival a year earlier and alerts only on the rest.
 
